@@ -34,6 +34,7 @@ import {
   MAP_REGIONS,
   MAP_RESOURCE_AREAS,
   MAP_SCENARIOS,
+  isInIsles,
 } from '../../data/mapCatalog';
 import {
   ALL_MAP_MARKERS,
@@ -540,7 +541,9 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
   // Scenario + Region scoped POIs (regardless of checkbox state, used for counters & search)
   const scopedPois = useMemo(() => {
     return ALL_MAP_MARKERS.filter((poi) => {
-      if (scenarioId === 'manibus' && poi.scenario !== 'manibus') return false;
+      const isle = isInIsles(poi.lat, poi.lng);
+      if (scenarioId === 'isles_of_abyss' && !isle) return false;
+      if (scenarioId === 'manibus' && (poi.scenario !== 'manibus' || isle)) return false;
       if (scenarioId === 'way_of_winter' && poi.scenario !== 'way_of_winter') return false;
       if (regionId !== 'all' && poi.region !== regionId) return false;
       return true;

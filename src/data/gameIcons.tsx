@@ -4,7 +4,7 @@
  * Game art © Starry Studio / NetEase Games. Rects are [x, y, w, h] in sheet pixels.
  */
 export const GAME_ICON_SHEET = './assets/icons/thgl-icons.webp';
-export const GAME_ICON_CREDIT = 'Icons via <a href="https://oncehuman.th.gl" target="_blank" rel="noopener">TH.GL</a>';
+export const GAME_ICON_CREDIT = 'Icons &amp; facility odds via <a href="https://oncehuman.th.gl" target="_blank" rel="noopener">TH.GL</a>';
 const SHEET_W = 1837;
 const SHEET_H = 1915;
 
@@ -51,6 +51,7 @@ export const GAME_ICONS: Record<string, Rect> = {
   'dusty-loot-crate': [674, 1802, 40, 40], // Dusty Loot Crate
   'damp-crate': [1556, 1802, 39, 39], // Damp Crate
   'deviation-spawn': [266, 1520, 64, 64], // Securement Pod
+  'facility-spot': [134, 1388, 64, 64], // Advanced Gear Workbench (a deployable facility)
 
   // Feature lines in the top band
   'nav-calculator': [1454, 1388, 64, 64], // Lv. 1 Assault Rifle (turret)
