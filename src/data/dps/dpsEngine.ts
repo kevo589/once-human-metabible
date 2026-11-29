@@ -1066,6 +1066,18 @@ export function aggregateLoadoutStats(loadout: LoadoutConfig): AggregatedStats {
   };
 }
 
+/** Keyword triggers per shot, from each weapon's in-game trait (weapons.ts `trait`, senseos.gg patch notes). */
+function weaponTriggerPerShot(weaponId: string, critRate: number, magDumpSeconds: number): number | undefined {
+  if (weaponId === 'socr-last-valor') return (1 + critRate) / 4; // every 4 hits, crits count as 2
+  if (weaponId === 'critical-pulse') return 1; // every bolt hit
+  if (weaponId === 'mps7-outer-space') return 0.25 * (1 + Math.min(1, 3 / magDumpSeconds)); // 25%, doubled for 3 s after reload
+  if (weaponId === 'acs12-corrosion') return 0.8; // raised 70% -> 80% (17 Jul 2025)
+  if (weaponId.startsWith('kv-sbr-little-jaws')) return 0.25; // every 4th hit
+  if (weaponId === 'socr-outsider') return 0.35;
+  if (weaponId === 'kvd-boom-boom') return 0.18;
+  return undefined;
+}
+
 export function calculateFullLoadoutDps(
   loadout: LoadoutConfig,
   precomputedStats?: AggregatedStats,
@@ -1137,6 +1149,7 @@ export function calculateFullLoadoutDps(
   let keywordProcChancePct = 0;
   let keywordDmgBucket = 1;
   let avgKeywordProcPerShot = 0;
+  let vortexDps = 0; // continuous keyword damage that keeps ticking through reloads
 
   if (w.archetype === 'Bounce') {
     keywordKind = 'physical';
@@ -1159,7 +1172,9 @@ export function calculateFullLoadoutDps(
   } else if (w.archetype === 'Shrapnel') {
     keywordKind = 'physical';
     keywordScalingLabel = 'ATK × 50% Shrapnel';
-    keywordProcChancePct = 42 + Math.round(critRate * 25);
+    keywordProcChancePct = Math.round(
+      100 * (weaponTriggerPerShot(w.id, critRate, stats.magCapacity / (stats.fireRateRpm / 60)) ?? 0.42 + critRate * 0.25),
+    );
     const procChance = Math.min(1, keywordProcChancePct / 100);
     keywordDmgBucket = 1 + (t.keywordDmgPct + t.shrapnelDmgPct) / 100;
     const shrapCritMult = 1 + critRate * critDmg;
@@ -1173,19 +1188,25 @@ export function calculateFullLoadoutDps(
       enemyTypeBucket *
       vulnerabilityBucket;
   } else if (w.archetype === 'Unstable Bomber') {
-    keywordKind = 'physical';
-    keywordScalingLabel = 'ATK × 80% Blast';
-    keywordProcChancePct = 38;
-    const procChance = keywordProcChancePct / 100;
-    keywordDmgBucket = 1 + (t.keywordDmgPct + t.elementalDmgPct * 0.5) / 100;
-    const bomberCritMult = 1 + critRate * critDmg * 0.85;
+    // 120% Psi Intensity Status DMG blast; cannot crit except on Jaws (+35% UB crit rate), Jaws triggers every 3 hits (crit = 2).
+    keywordKind = 'elemental';
+    const isJaws = w.id === 'de50-jaws';
+    keywordScalingLabel = `Psi(${stats.psiIntensity}) × 120% Blast`;
+    // shortcut: 38% is a guess for UB weapons with no known trigger rule
+    const procPerShot = isJaws
+      ? (1 + critRate) / 3
+      : (weaponTriggerPerShot(w.id, critRate, stats.magCapacity / (stats.fireRateRpm / 60)) ?? 0.38);
+    keywordProcChancePct = Math.round(procPerShot * 100);
+    const elemBucket = 1 + t.elementalDmgPct / 100;
+    const statusBucket = 1 + (t.statusDmgPct + t.keywordDmgPct) / 100;
+    keywordDmgBucket = Number((elemBucket * statusBucket).toFixed(3));
+    const ubCrit = isJaws ? Math.min(1, critRate + 0.35) : 0;
     avgKeywordProcPerShot =
-      effectiveAtk *
-      0.8 *
-      procChance *
+      stats.psiIntensity *
+      1.2 *
+      procPerShot *
       keywordDmgBucket *
-      weaponDmgBucket *
-      bomberCritMult *
+      (1 + ubCrit * critDmg) *
       enemyTypeBucket *
       vulnerabilityBucket;
   } else if (
@@ -1194,24 +1215,27 @@ export function calculateFullLoadoutDps(
     w.archetype === 'Burn'
   ) {
     keywordKind = 'elemental';
-    const psiScale = w.archetype === 'Burn' ? 0.52 : w.archetype === 'Frost Vortex' ? 0.58 : 0.62;
+    // Power Surge 50% Psi per trigger; Frost Vortex 50% Psi per 0.5 s tick (handled below as a DoT); Burn base unconfirmed.
+    const psiScale = w.archetype === 'Burn' ? 0.52 : 0.5;
     keywordScalingLabel = `Psi(${stats.psiIntensity}) × ${Math.round(psiScale * 100)}% ${w.element}`;
-    keywordProcChancePct = w.category === 'Shotgun' ? 85 : 40;
+    // shortcut: 40% (85% shotguns) is a guess where the weapon's trigger rule is unknown
+    keywordProcChancePct = Math.round(
+      100 * (weaponTriggerPerShot(w.id, critRate, stats.magCapacity / (stats.fireRateRpm / 60)) ?? (w.category === 'Shotgun' ? 0.85 : 0.4)),
+    );
     const procRate = keywordProcChancePct / 100;
     const elemBucket = 1 + t.elementalDmgPct / 100;
     const statusBucket = 1 + (t.statusDmgPct + t.keywordDmgPct) / 100;
     keywordDmgBucket = Number((elemBucket * statusBucket).toFixed(3));
     const canCrit = w.id.includes('corrosion') || t.keywordDmgPct > 15;
     const kwCritMult = canCrit ? 1 + critRate * 0.5 * critDmg : 1;
-    avgKeywordProcPerShot =
-      Math.max(120, stats.psiIntensity) *
-      psiScale *
-      procRate *
-      elemBucket *
-      statusBucket *
-      kwCritMult *
-      enemyTypeBucket *
-      vulnerabilityBucket;
+    const perHit = stats.psiIntensity * psiScale * elemBucket * statusBucket * enemyTypeBucket * vulnerabilityBucket;
+    if (w.archetype === 'Frost Vortex') {
+      // One vortex at a time, ticking every 0.5 s for 4 s; at automatic fire rates a new one is up as soon as the last ends.
+      keywordScalingLabel = `Psi(${stats.psiIntensity}) × 50% Frost every 0.5 s`;
+      vortexDps = perHit * 2;
+    } else {
+      avgKeywordProcPerShot = perHit * procRate * kwCritMult;
+    }
   }
 
   // 8. Final DPS Metrics
@@ -1220,18 +1244,18 @@ export function calculateFullLoadoutDps(
   const cycleSeconds = magDumpSeconds + stats.reloadSeconds;
 
   const avgTotalShot = avgBulletHit + avgKeywordProcPerShot;
-  const keywordProcDps = Math.round(avgKeywordProcPerShot * shotsPerSecond);
-  const weaponBurstDps = Math.round(avgTotalShot * shotsPerSecond);
-  const magazineTotalDamage = Math.round(avgTotalShot * stats.magCapacity);
-  const weaponOnlySustainedDps = Math.round(magazineTotalDamage / cycleSeconds);
+  const keywordProcDps = Math.round(avgKeywordProcPerShot * shotsPerSecond + vortexDps);
+  const weaponBurstDps = Math.round(avgTotalShot * shotsPerSecond + vortexDps);
+  const magazineTotalDamage = Math.round(avgTotalShot * stats.magCapacity + vortexDps * magDumpSeconds);
+  const weaponOnlySustainedDps = Math.round((avgTotalShot * stats.magCapacity) / cycleSeconds + vortexDps);
   const deviationDps = stats.deviationCompanionDps;
 
   const burstDps = weaponBurstDps + deviationDps;
   const sustainedDps = weaponOnlySustainedDps + deviationDps;
 
   const elementalSharePct =
-    avgTotalShot > 0 && keywordKind === 'elemental'
-      ? Math.min(95, Math.round((avgKeywordProcPerShot / avgTotalShot) * 100))
+    weaponBurstDps > 0 && keywordKind === 'elemental'
+      ? Math.min(95, Math.round((keywordProcDps / weaponBurstDps) * 100))
       : 0;
 
   return {
