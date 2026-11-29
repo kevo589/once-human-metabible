@@ -441,3 +441,15 @@ describe('Isles of Abyss area', () => {
     expect(isInIsles(-88.2, 88.2)).toBe(false); // Ember Strand
   });
 });
+
+describe('weapon tier scaling', () => {
+  it('matches the published DE.50 - Jaws Tier V numbers (751 at 1★, 901 at 5★)', async () => {
+    const { computeWeaponCraft } = await import('../src/utils/craftingEngine');
+    const { WEAPONS } = await import('../src/data/weapons');
+    const jaws = WEAPONS.find((w) => w.id === 'de50-jaws')!;
+    const one = computeWeaponCraft(jaws, 5, 1);
+    const five = computeWeaponCraft(jaws, 5, 5);
+    expect(one.baseDamage + one.bonusDamage).toBe(751);
+    expect(five.baseDamage + five.bonusDamage).toBeCloseTo(901, -1);
+  });
+});

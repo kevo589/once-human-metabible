@@ -108,12 +108,14 @@ const ARMOR_POLL_TIER_MULT: Record<CraftTier, number> = {
   5: 2.75,
 };
 
+// Tier V = 751/494 from DE.50 - Jaws (oncehumandb base 494, wikily T5 1★ 751, 5★ 901 = +5%/star).
+// shortcut: Tiers II–IV are linear guesses between I and V; replace when per-tier weapon numbers are found.
 const WEAPON_DMG_TIER_MULT: Record<CraftTier, number> = {
   1: 1.0,
-  2: 1.85,
-  3: 3.1,
-  4: 4.7,
-  5: 6.8,
+  2: 1.13,
+  3: 1.26,
+  4: 1.39,
+  5: 751 / 494,
 };
 
 export function normalizeRarityCostKey(
