@@ -132,7 +132,7 @@ export function StationSign({
           </Row>
           {poi.level !== null && <Row label="Level">Lv {poi.level}</Row>}
           {poi.near && <Row label="Near">{poi.near}</Row>}
-          {poi.tierNote && <Row label="Note">{poi.tierNote}</Row>}
+          {poi.tierNote && <Row label={poi.typeKey === 'facility-spot' ? 'Can roll' : 'Note'}>{poi.tierNote}</Row>}
           <Row label="Status">{discovered ? 'Discovered' : 'Not discovered'}</Row>
         </dl>
 

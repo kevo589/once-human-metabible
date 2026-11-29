@@ -62,6 +62,11 @@ export interface FilterPresetDef {
   resourceAreaIds?: string[];
 }
 
+const ISLES_BOUNDS: [[number, number], [number, number]] = [
+  [-505, 0],
+  [-268, 235],
+];
+
 export const MAP_SCENARIOS: MapScenarioDef[] = [
   {
     id: 'all',
@@ -69,7 +74,7 @@ export const MAP_SCENARIOS: MapScenarioDef[] = [
     shortLabel: 'Nalcott',
     subtitle: 'Complete Nalcott Island · Manibus + Way of Winter',
     bounds: [
-      [-492, 42],
+      [-505, 0],
       [-40, 492],
     ],
   },
@@ -97,13 +102,15 @@ export const MAP_SCENARIOS: MapScenarioDef[] = [
     id: 'isles_of_abyss',
     label: 'Isles of Abyss',
     shortLabel: 'Abyss',
-    subtitle: 'High-Pollution Coastal & Outer Nalcott Sectors',
-    bounds: [
-      [-492, 300],
-      [-190, 505],
-    ],
+    subtitle: 'Fragrant Cape · Reefshadow Bay · Misty Marsh · Spring Valley · Falling Ember',
+    bounds: ISLES_BOUNDS,
   },
 ];
+
+/** The Isles sit in the south-west corner of the Nalcott map (game X/32+256, Z/32-256); no Manibus or Winter region reaches there. */
+export function isInIsles(lat: number, lng: number): boolean {
+  return lat <= ISLES_BOUNDS[1][0] && lng <= ISLES_BOUNDS[1][1];
+}
 
 export const MAP_REGIONS: MapRegionDef[] = [
   {
@@ -111,7 +118,7 @@ export const MAP_REGIONS: MapRegionDef[] = [
     name: 'All regions',
     scenario: 'all',
     bounds: [
-      [-492, 42],
+      [-505, 0],
       [-40, 492],
     ],
   },
@@ -320,6 +327,17 @@ export const MAP_CATEGORIES: MapCategoryDef[] = [
     color: '#64748b',
     defaultOn: false,
     description: 'Named points of interest, bridges, and junctions.',
+  },
+
+  {
+    key: 'facility-spot',
+    label: 'Facility Spots',
+    group: 'locations',
+    color: '#f7c319',
+    defaultOn: false,
+    isNew: true,
+    description:
+      'Civilization Inheritance spots: each can roll one of the listed facilities every 4 h, for the Recycling Tool. Odds from TH.GL.',
   },
 
   // Gathering & Resources (Ores, Wildlife, Herbs, Sulfur/Salt)

@@ -430,3 +430,14 @@ describe('20 Meta Builds, Chef Glutton Buffs & Anti-Synergy Warnings', () => {
     expect(pulseWarnings.some((w) => w.id === 'critical-pulse-mag-tip')).toBe(true);
   });
 });
+
+describe('Isles of Abyss area', () => {
+  it('contains the island settlements and no mainland region centres', async () => {
+    const { isInIsles } = await import('../src/data/mapCatalog');
+    // Cape Dock (-4304,-3415) and Ebbdeep Shed (-7622,-7825) in game X/Z -> map lat/lng
+    expect(isInIsles(-3415 / 32 - 256, -4304 / 32 + 256)).toBe(true);
+    expect(isInIsles(-7825 / 32 - 256, -7622 / 32 + 256)).toBe(true);
+    expect(isInIsles(-409.2, 323.9)).toBe(false); // Chalk Peak
+    expect(isInIsles(-88.2, 88.2)).toBe(false); // Ember Strand
+  });
+});
