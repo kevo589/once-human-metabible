@@ -2,6 +2,7 @@ import type { NalcottMapData, ScenarioId } from '../types/game';
 import { DEVIATIONS } from './deviationsAndChef';
 import { MAP_CATEGORIES } from './mapCatalog';
 import rawFacilityData from './facilitySpots.json';
+import rawBiomechData from './biomechSpawns.json';
 import rawGatheringData from './gatheringSpots.json';
 import rawGeneratedData from './generatedMapMarkers.json';
 import rawMapData from './nalcottMap.json';
@@ -101,14 +102,15 @@ type GeneratedMarkerTuple = [
   string,
   Extract<ScenarioId, 'manibus' | 'way_of_winter'>,
   string | null,
-  string?, // facility spots: full roll odds, shown as the sign's Note
+  string?, // facility spots: full roll odds; biomech spawns: part drop chance (the sign's Note)
 ];
 
 const generatedList = (rawGeneratedData as { markers: GeneratedMarkerTuple[] }).markers;
 const gatheringList = (rawGatheringData as { markers: GeneratedMarkerTuple[] }).markers;
 const facilityList = (rawFacilityData as unknown as { markers: GeneratedMarkerTuple[] }).markers;
+const biomechList = (rawBiomechData as unknown as { markers: GeneratedMarkerTuple[] }).markers;
 
-const DENSE_POIS: NalcottPoi[] = [...generatedList, ...gatheringList, ...facilityList].map(
+const DENSE_POIS: NalcottPoi[] = [...generatedList, ...gatheringList, ...facilityList, ...biomechList].map(
   ([id, catKey, name, level, lat, lng, region, scenario, near, tierNote], idx) => {
     const meta = CATEGORY_META_BY_KEY.get(catKey);
     const imageUrl =

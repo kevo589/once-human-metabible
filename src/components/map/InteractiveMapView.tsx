@@ -371,6 +371,10 @@ function CustomZoomControls({ onReset }: { onReset: () => void }) {
   );
 }
 
+// Isles of Abyss markers carry scenario 'manibus' in the data; the Isles view is picked by position.
+const scenarioOfMarker = (m: { lat: number; lng: number; scenario: string }) =>
+  isInIsles(m.lat, m.lng) ? 'isles_of_abyss' : m.scenario;
+
 export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveMapViewProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const initialUrl = useMemo(() => readMapUrlParams(), []);
@@ -385,7 +389,7 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
   );
   const [scenarioId, setScenarioId] = useState<string>(
-    initialPinFocus?.scenario ?? initialUrl.scenario ?? 'all',
+    (initialPinFocus && scenarioOfMarker(initialPinFocus)) ?? initialUrl.scenario ?? 'all',
   );
   const [regionId, setRegionId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -510,12 +514,12 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
     const hit = ALL_MAP_MARKERS.find((m) => m.id === focusedMarkerId);
     if (!hit) return;
     setEnabledCategoriesList((prev) => (prev.includes(hit.typeKey) ? prev : [...prev, hit.typeKey]));
-    setScenarioId(hit.scenario);
+    setScenarioId(scenarioOfMarker(hit));
     setRegionId('all');
     setSelectedPoi(hit);
     setFlyRequest((prev) => ({ lat: hit.lat, lng: hit.lng, zoom: 4, seq: (prev?.seq ?? 0) + 1 }));
     syncMapUrlParams({
-      scenario: hit.scenario,
+      scenario: scenarioOfMarker(hit),
       x: hit.lng,
       y: hit.lat,
       z: 4,

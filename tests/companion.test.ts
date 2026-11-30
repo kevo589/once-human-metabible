@@ -453,3 +453,24 @@ describe('weapon tier scaling', () => {
     expect(five.baseDamage + five.bonusDamage).toBeCloseTo(901, -1);
   });
 });
+
+describe('Gardener part spawns', () => {
+  it('every "Show on map" target is a real Isles marker in a Gardener map layer', async () => {
+    const { ALL_MAP_MARKERS } = await import('../src/data/nalcottMap');
+    const { isInIsles, MAP_CATEGORIES } = await import('../src/data/mapCatalog');
+    const data = (await import('../src/data/biomechSpawns.json')).default as unknown as {
+      islesSummary: Record<string, Record<string, { n: number; id: string }>>;
+    };
+    const byId = new Map(ALL_MAP_MARKERS.map((m) => [m.id, m]));
+    const keys = new Set(MAP_CATEGORIES.filter((c) => c.group === 'gardener').map((c) => c.key));
+    for (const [part, islands] of Object.entries(data.islesSummary)) {
+      expect(keys.has(part)).toBe(true);
+      for (const { id } of Object.values(islands)) {
+        const m = byId.get(id);
+        expect(m?.typeKey).toBe(part);
+        expect(isInIsles(m!.lat, m!.lng)).toBe(true);
+      }
+    }
+    expect(Object.values(data.islesSummary['bio-digger']).reduce((a, s) => a + s.n, 0)).toBeGreaterThan(300);
+  });
+});

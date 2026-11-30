@@ -6,7 +6,8 @@ export type MapCategoryGroupId =
   | 'locations'
   | 'gathering'
   | 'loot_containers'
-  | 'bosses_anomalies';
+  | 'bosses_anomalies'
+  | 'gardener';
 
 export interface MapDropEntry {
   item: string;
@@ -338,6 +339,78 @@ export const MAP_CATEGORIES: MapCategoryDef[] = [
     isNew: true,
     description:
       'Civilization Inheritance spots: each can roll one of the listed facilities every 4 h, for the Recycling Tool. Odds from TH.GL.',
+  },
+  {
+    key: 'bio-digger',
+    label: 'Digger Part',
+    group: 'gardener',
+    color: '#d9a441',
+    defaultOn: false,
+    isNew: true,
+    description: 'Digger enemies. Graft the part onto a grown crop and it mines ore for you. Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-scorcher',
+    label: 'Scorcher Part',
+    group: 'gardener',
+    color: '#f05a3c',
+    defaultOn: false,
+    isNew: true,
+    description: 'The Scorcher elites. Graft the part and the plant smelts ore (queue of 3). Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-morphic',
+    label: 'Morphic Part',
+    group: 'gardener',
+    color: '#9b7be0',
+    defaultOn: false,
+    isNew: true,
+    description: 'Dream Zone Trace Boxes and Morphic Crates. Graft the part and the plant makes seeds and crops. Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-agent',
+    label: 'Agent Part',
+    group: 'gardener',
+    color: '#4cc3d9',
+    defaultOn: false,
+    isNew: true,
+    description: 'Agent enemies. Graft the part for a unit that shoots the nearest enemy. Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-watcher',
+    label: 'Watcher Part',
+    group: 'gardener',
+    color: '#7ad1a0',
+    defaultOn: false,
+    isNew: true,
+    description: 'Watcher enemies. Graft the part for a unit that petrifies an enemy. Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-rainfall',
+    label: 'Rainfall Reaper Part',
+    group: 'gardener',
+    color: '#5b8def',
+    defaultOn: false,
+    isNew: true,
+    description: 'Rainfall Reaper elites. Graft the part for a unit that boosts your Status DMG. Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-balloon',
+    label: 'Balloon Part',
+    group: 'gardener',
+    color: '#e86fb0',
+    defaultOn: false,
+    isNew: true,
+    description: 'Senior Employee elites. Graft the part for a unit that taunts, then explodes. Spawns and drop odds from TH.GL.',
+  },
+  {
+    key: 'bio-portal',
+    label: 'Portal Part',
+    group: 'gardener',
+    color: '#c9c9c4',
+    defaultOn: false,
+    isNew: true,
+    description: 'Portal enemies. Graft the part for a unit you shoot to teleport to it. Spawns and drop odds from TH.GL.',
   },
 
   // Gathering & Resources (Ores, Wildlife, Herbs, Sulfur/Salt)

@@ -30,6 +30,7 @@ export default {
           map: '#2fa36b',
           enc: '#3b82f6',
           timers: '#a26bd1',
+          gardener: '#a6d13b',
         },
         stardust: {
           400: '#38bdf8',

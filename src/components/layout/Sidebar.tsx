@@ -18,9 +18,10 @@ export const NAV_LINES: Record<NavTab, { label: string; letter: string; bg: stri
   map: { label: 'Map', letter: 'M', bg: 'bg-line-map' },
   encyclopedia: { label: 'Encyclopedia', letter: 'E', bg: 'bg-line-enc' },
   timers: { label: 'Timers', letter: 'T', bg: 'bg-line-timers' },
+  gardener: { label: 'Gardener', letter: 'G', bg: 'bg-line-gardener' },
 };
 
-const ORDER: NavTab[] = ['calculator', 'meta', 'workbench', 'map', 'encyclopedia', 'timers'];
+const ORDER: NavTab[] = ['calculator', 'meta', 'workbench', 'map', 'gardener', 'encyclopedia', 'timers'];
 
 /** Route mark: the feature's in-game icon inside its line-coloured ring. */
 export function RouteBullet({ tab, size = 'md' }: { tab: NavTab; size?: 'sm' | 'md' }) {
