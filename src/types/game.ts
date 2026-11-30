@@ -53,7 +53,8 @@ export type NavTab =
   | 'workbench'
   | 'map'
   | 'encyclopedia'
-  | 'timers';
+  | 'timers'
+  | 'gardener';
 
 export type EncyclopediaSubTab =
   | 'weapons'

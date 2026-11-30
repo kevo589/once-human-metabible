@@ -17,6 +17,7 @@ colors:
   line-map: "#2fa36b"
   line-enc: "#3b82f6"
   line-timers: "#a26bd1"
+  line-gardener: "#a6d13b"
 typography:
   display:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
@@ -156,7 +157,7 @@ Depth is almost absent. Sign surfaces are flat black, separated by 3px sign-whit
 
 **Key Characteristics:**
 - Black sign bands with a 3px sign-white rule beneath or above them.
-- Six route colours, one per feature line, used as the ring of each route bullet.
+- Seven route colours, one per feature line, used as the ring of each route bullet.
 - Station-sign reading order: white header band, data rows, then Transfers.
 - State by form (solid, dashed, ringed), never by colour alone.
 - Small radii (2px and 6px) plus full circles for bullets and stops; no glass, no gradients on sign surfaces.
@@ -165,7 +166,7 @@ Depth is almost absent. Sign surfaces are flat black, separated by 3px sign-whit
 
 ## Colors
 
-A neutral black-and-white sign palette with six route colours as the only chroma.
+A neutral black-and-white sign palette with seven route colours as the only chroma.
 
 ### Primary
 - **Sign White** (sign-white): all primary type on black, the 3px rules under sign bands, the station sign header band, the selection ring, focus outlines and text selection. It is the system's main voice; the route colours are secondary to it.
@@ -178,6 +179,7 @@ Each feature owns exactly one route colour, shared by its nav bullet and any Tra
 - **Route Green** (line-map): Interactive Map, in-game map-pin icon. Also the line the layer legend's stops sit on, the filled "Discovered" button, and focus borders on map-panel inputs.
 - **Route Blue** (line-enc): Encyclopedia, in-game book icon.
 - **Route Purple** (line-timers): Event Timers, in-game alarm icon.
+- **Signal Lime** (line-gardener): Gardener guide, in-game fruit and veggies icon. On its own line it is the 4px route line and the 3px rings of the How it works stops. Part rows ring their icon in the matching map-layer colour, so a row and its map pins read as one thing.
 
 ### Neutral
 - **Sign Black** (sign-black): sign bands, the station sign body, popups, tooltips, the black gap inside the selection ring.
@@ -218,7 +220,7 @@ Each feature owns exactly one route colour, shared by its nav bullet and any Tra
 
 ## Layout
 
-A fixed sign band sits at the top: 56px on phones, 64px from 768px (the `--band-h` custom property), sticky, holding the wordmark, six route bullets and the Ctrl K search. Below it the map fills the remaining screen. Overlays float inside the map with a 12px gutter: the layer legend docks left (328px, max 88vw), the station sign docks right on desktop (360px, starting 60px from the top) and becomes a bottom sheet capped at 62% height on phones. Inside panels, padding is 16px horizontally; data rows are 8px top and bottom with a seam underneath. Tap targets are at least 36px (legend stops), 40px (buttons) and 44px (Transfer rows). The nav reflows by whole cells: inactive labels appear from 1024px, the active label from 768px, bullets are always visible.
+A fixed sign band sits at the top: 56px on phones, 64px from 768px (the `--band-h` custom property), sticky, holding the wordmark, seven route bullets and the Ctrl K search. Below it the map fills the remaining screen. Overlays float inside the map with a 12px gutter: the layer legend docks left (328px, max 88vw), the station sign docks right on desktop (360px, starting 60px from the top) and becomes a bottom sheet capped at 62% height on phones. Inside panels, padding is 16px horizontally; data rows are 8px top and bottom with a seam underneath. Tap targets are at least 36px (legend stops), 40px (buttons) and 44px (Transfer rows). The nav reflows by whole cells: inactive labels appear from 1024px, the active label from 768px, bullets are always visible.
 
 **Character screen (DPS calculator).** Two equal columns from 1024px with a 32px gap (24px below): equipment on the left, sticky 16px under the band, and the character sheet on the right, opened by the Readout over a 3px sign-white rule. Below 1024px the sheet follows the grid and the Readout moves into a sticky black bar directly under the band (compact 22px Readout, 1px seam beneath). The stat sheet flows across CSS columns: one column, two from 640px, 32px apart, with rows and headings kept unbroken.
 

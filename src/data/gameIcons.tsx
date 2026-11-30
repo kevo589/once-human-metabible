@@ -60,6 +60,7 @@ export const GAME_ICONS: Record<string, Rect> = {
   'nav-map': [1722, 1844, 38, 38], // Respawn Point (map pin)
   'nav-encyclopedia': [1058, 1322, 64, 64], // book
   'nav-timers': [1256, 1388, 64, 64], // Alarm
+  'nav-gardener': [1652, 1256, 64, 64], // Fruit & Veggies
 };
 
 /** A single game icon from the sheet, scaled into a size x size box. Renders nothing for unknown ids. */

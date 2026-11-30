@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DpsCalculatorView } from './components/calculator/DpsCalculatorView';
 import { EncyclopediaView } from './components/encyclopedia/EncyclopediaView';
+import { GardenerView } from './components/gardener/GardenerView';
 import { Sidebar } from './components/layout/Sidebar';
 import { InteractiveMapView } from './components/map/InteractiveMapView';
 import { MetaBuildsView } from './components/meta/MetaBuildsView';
@@ -166,6 +167,15 @@ export function App() {
           )}
 
           {activeTab === 'timers' && <TimersView />}
+
+          {activeTab === 'gardener' && (
+            <GardenerView
+              onShowOnMap={(id) => {
+                setFocusedMapId(id);
+                setActiveTab('map');
+              }}
+            />
+          )}
         </div>
       </main>
 

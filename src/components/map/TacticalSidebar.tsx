@@ -97,6 +97,7 @@ const ACCORDION_GROUPS: Array<{
   { id: 'gathering', title: 'Gathering & Resources' },
   { id: 'loot_containers', title: 'Loot Containers' },
   { id: 'bosses_anomalies', title: 'Bosses, Lairs & Anomalies', anomalyStyled: true },
+  { id: 'gardener', title: 'Gardener: Biomechanical Parts' },
 ];
 
 export function TacticalSidebar({
@@ -149,6 +150,7 @@ export function TacticalSidebar({
         'gathering',
         'loot_containers',
         'bosses_anomalies',
+        'gardener',
       ]),
   );
 
