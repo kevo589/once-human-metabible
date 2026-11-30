@@ -2,6 +2,7 @@ import type { NalcottMapData, ScenarioId } from '../types/game';
 import { DEVIATIONS } from './deviationsAndChef';
 import { MAP_CATEGORIES } from './mapCatalog';
 import rawFacilityData from './facilitySpots.json';
+import { biomechIcon } from './gameIcons';
 import rawBiomechData from './biomechSpawns.json';
 import rawGatheringData from './gatheringSpots.json';
 import rawGeneratedData from './generatedMapMarkers.json';
@@ -114,7 +115,11 @@ const DENSE_POIS: NalcottPoi[] = [...generatedList, ...gatheringList, ...facilit
   ([id, catKey, name, level, lat, lng, region, scenario, near, tierNote], idx) => {
     const meta = CATEGORY_META_BY_KEY.get(catKey);
     const imageUrl =
-      catKey === 'deviation-spawn' ? resolveDeviationImageUrl(id, name) : undefined;
+      catKey === 'deviation-spawn'
+        ? resolveDeviationImageUrl(id, name)
+        : catKey.startsWith('bio-')
+          ? biomechIcon(catKey)
+          : undefined;
     return {
       id,
       typeIndex: 100 + idx,

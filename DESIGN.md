@@ -197,7 +197,7 @@ Each feature owns exactly one route colour, shared by its nav bullet and any Tra
 
 **The Caution Exception.** Signal Yellow doubles as the system's caution colour, a deliberate exception to One Line Per Feature: a 2px yellow outline on breakpoint notes and on calculator warnings, and yellow on the caution mark of anti-synergy and warning rows. In that role it reads as "take care", never as the Workbench line; it appears only as an outline or a mark, never as a fill.
 
-**The Game Icon Rule.** Icons come from the game, never from a generic icon set: route bullets, legend stops, map pins and the station-sign header use the in-game icon from `src/data/gameIcons.tsx` (sheet via TH.GL, credited in the map attribution). A category with no verified game icon keeps its drawn glyph rather than borrowing a wrong one.
+**The Game Icon Rule.** Icons come from the game, never from a generic icon set: route bullets, legend stops, map pins and the station-sign header use the in-game icon from `src/data/gameIcons.tsx` (sheet via TH.GL, credited in the map attribution). Biomechanical Part icons are single 64px game item icons in `public/assets/images/biomech/` (TH.GL item database), used on Gardener rows, map pins and legend stops. A category with no verified game icon keeps its drawn glyph rather than borrowing a wrong one.
 
 ## Typography
 

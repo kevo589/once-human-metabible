@@ -4,6 +4,8 @@
  * Game art © Starry Studio / NetEase Games. Rects are [x, y, w, h] in sheet pixels.
  */
 export const GAME_ICON_SHEET = './assets/icons/thgl-icons.webp';
+/** In-game Biomechanical Part icons (64px WebP from TH.GL's item database, downloaded with the user's go-ahead on 2026-11-30). */
+export const biomechIcon = (key: string) => `./assets/images/biomech/${key}.webp`;
 export const GAME_ICON_CREDIT = 'Icons &amp; facility odds via <a href="https://oncehuman.th.gl" target="_blank" rel="noopener">TH.GL</a>';
 const SHEET_W = 1837;
 const SHEET_H = 1915;

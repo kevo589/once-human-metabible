@@ -1,5 +1,5 @@
 import L from 'leaflet';
-import { GAME_ICONS, GameIcon, getGameIconSheet } from '../../data/gameIcons';
+import { biomechIcon, GAME_ICONS, GameIcon, getGameIconSheet } from '../../data/gameIcons';
 
 const SVG_PATHS: Record<string, string> = {
   // Locations
@@ -106,6 +106,7 @@ export function CategoryGlyph({
   variant?: 'default' | 'anomaly';
 }) {
   if (GAME_ICONS[typeKey]) return <GameIcon id={typeKey} size={22} />;
+  if (typeKey.startsWith('bio-')) return <img src={biomechIcon(typeKey)} alt="" width={22} height={22} className="shrink-0" />;
   const path = SVG_PATHS[typeKey] ?? SVG_PATHS.place;
   return (
     <span

@@ -1,17 +1,4 @@
-import {
-  Bomb,
-  Crosshair,
-  Droplets,
-  Flame,
-  Gem,
-  MapPin,
-  Orbit,
-  Pickaxe,
-  Sprout,
-  TriangleAlert,
-  Zap,
-  type LucideIcon,
-} from 'lucide-react';
+import { biomechIcon, GameIcon } from '../../data/gameIcons';
 import rawBiomech from '../../data/biomechSpawns.json';
 import { MAP_CATEGORIES } from '../../data/mapCatalog';
 
@@ -27,29 +14,29 @@ interface Unit {
   does: string;
   from: string;
   drop: string;
-  Icon: LucideIcon;
+  icon: string; // icon file key in public/assets/images/biomech
 }
 
 // Effects from the 3.0.6 patch notes (16 Sep 2026) and OH-Hub (3.1.2); drop odds from TH.GL.
 const HOME_UNITS: Unit[] = [
-  { key: 'bio-digger', name: 'Digger', role: 'Mine', does: 'Mines ore where you place it.', from: 'Digger, Forged Digger', drop: '80%', Icon: Pickaxe },
-  { key: 'bio-scorcher', name: 'Scorcher', role: 'Smelt', does: 'A living furnace. Smelts 3 at a time.', from: 'The Scorcher (elite)', drop: '80%', Icon: Flame },
-  { key: 'bio-morphic', name: 'Morphic', role: 'Farm', does: 'Grows seeds and crops by itself.', from: 'Dream Zone Trace Box', drop: '80%', Icon: Sprout },
+  { key: 'bio-digger', icon: 'bio-digger', name: 'Digger', role: 'Mine', does: 'Mines ore where you place it.', from: 'Digger, Forged Digger', drop: '80%' },
+  { key: 'bio-scorcher', icon: 'bio-scorcher', name: 'Scorcher', role: 'Smelt', does: 'A living furnace. Smelts 3 at a time.', from: 'The Scorcher (elite)', drop: '80%' },
+  { key: 'bio-morphic', icon: 'bio-morphic', name: 'Morphic', role: 'Farm', does: 'Grows seeds and crops by itself.', from: 'Dream Zone Trace Box', drop: '80%' },
 ];
 const FIGHT_UNITS: Unit[] = [
-  { key: 'bio-agent', name: 'Agent', role: 'Attack', does: 'Shoots the nearest enemy. More Agents hit harder.', from: 'Agent', drop: '100%*', Icon: Crosshair },
-  { key: 'bio-balloon', name: 'Balloon', role: 'Taunt', does: 'Pulls enemies in, then explodes.', from: 'Senior Employee', drop: '100%*', Icon: Bomb },
-  { key: 'bio-watcher', name: 'Watcher', role: 'Stop', does: 'Turns one enemy to stone.', from: 'Watcher', drop: '100%*', Icon: Gem },
-  { key: 'bio-rainfall', name: 'Rainfall Reaper', role: 'Buff', does: 'Boosts your Status damage.', from: 'Rainfall Reaper (elite)', drop: '50%*', Icon: Droplets },
-  { key: '', name: 'Flare Bulbfly', role: 'Buff', does: 'Boosts your Weapon damage.', from: 'Flare Bulbfly', drop: '?', Icon: Zap },
-  { key: 'bio-portal', name: 'Portal', role: 'Move', does: 'Shoot it to teleport to it.', from: 'Portal', drop: '100%', Icon: Orbit },
+  { key: 'bio-agent', icon: 'bio-agent', name: 'Agent', role: 'Attack', does: 'Shoots the nearest enemy. More Agents hit harder.', from: 'Agent', drop: '100%*' },
+  { key: 'bio-balloon', icon: 'bio-balloon', name: 'Balloon', role: 'Taunt', does: 'Pulls enemies in, then explodes.', from: 'Senior Employee', drop: '100%*' },
+  { key: 'bio-watcher', icon: 'bio-watcher', name: 'Watcher', role: 'Stop', does: 'Turns one enemy to stone.', from: 'Watcher', drop: '100%*' },
+  { key: 'bio-rainfall', icon: 'bio-rainfall', name: 'Rainfall Reaper', role: 'Buff', does: 'Boosts your Status damage.', from: 'Rainfall Reaper (elite)', drop: '50%*' },
+  { key: '', icon: 'bio-flare', name: 'Flare Bulbfly', role: 'Buff', does: 'Boosts your Weapon damage.', from: 'Flare Bulbfly', drop: '?' },
+  { key: 'bio-portal', icon: 'bio-portal', name: 'Portal', role: 'Move', does: 'Shoot it to teleport to it.', from: 'Portal', drop: '100%' },
 ];
 
 const STEPS = [
-  { title: 'Kill', line: 'A Biomechanical enemy drops a Part.' },
-  { title: 'Build', line: 'Construction Mode: place the Part’s facility.' },
-  { title: 'Plant', line: 'Any seed on it. Water it.' },
-  { title: 'Done', line: 'Fully grown, it works for you.' },
+  { title: 'Kill', line: 'A Biomechanical enemy drops a Part.', icon: <img src={biomechIcon('bio-digger')} alt="" width={44} height={44} /> },
+  { title: 'Build', line: 'Construction Mode: place the Part’s facility.', icon: <GameIcon id="nav-workbench" size={38} /> },
+  { title: 'Plant', line: 'Any seed on it. Water it.', icon: <GameIcon id="herbs-crops" size={38} /> },
+  { title: 'Done', line: 'Fully grown, it works. A Digger digs ore.', icon: <GameIcon id="ore-iron-copper" size={38} /> },
 ];
 
 const TOOLS = [
@@ -91,7 +78,7 @@ function MapButton({ id, label, onShow, missing = 'Not on map' }: { id?: string;
       aria-label={label}
       className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border-2 border-sign-seam px-3 text-[13px] font-semibold text-sign-mute transition-colors hover:border-sign-white hover:text-sign-white"
     >
-      <MapPin size={15} aria-hidden /> Map
+      <GameIcon id="nav-map" size={16} /> Map
     </button>
   );
 }
@@ -104,10 +91,10 @@ function UnitRow({ u, onShow }: { u: Unit; onShow: (id: string) => void }) {
     <li className="flex items-center gap-3 border-b border-sign-seam py-3">
       <span
         aria-hidden
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-[3px] bg-sign-black"
+        className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-[3px] bg-sign-black"
         style={{ borderColor: u.key ? pinColor(u.key) : '#8a8b87' }}
       >
-        <u.Icon size={20} className="text-sign-white" />
+        <img src={biomechIcon(u.icon)} alt="" width={46} height={46} />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
@@ -149,7 +136,10 @@ export function GardenerView({ onShowOnMap }: { onShowOnMap: (markerId: string) 
               {i + 1}
             </span>
             <div className="md:mt-3">
-              <div className="text-[18px] font-bold">{s.title}</div>
+              <div className="flex items-center gap-2.5 text-[18px] font-bold">
+                {s.icon}
+                {s.title}
+              </div>
               <div className="mt-0.5 text-[14px] text-sign-mute">{s.line}</div>
             </div>
           </li>
@@ -229,8 +219,7 @@ export function GardenerView({ onShowOnMap }: { onShowOnMap: (markerId: string) 
       <Heading>Don’t lose your stuff</Heading>
       <ul className="grid gap-2 sm:grid-cols-2">
         {CAUTIONS.map((c) => (
-          <li key={c} className="flex gap-2.5 rounded-md border-2 border-line-workbench p-3 text-[14px]">
-            <TriangleAlert size={18} className="mt-0.5 shrink-0 text-line-workbench" aria-hidden />
+          <li key={c} className="rounded-md border-2 border-line-workbench p-3 text-[14px]">
             {c}
           </li>
         ))}
