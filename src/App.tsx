@@ -1,19 +1,46 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { DpsCalculatorView } from './components/calculator/DpsCalculatorView';
-import { EncyclopediaView } from './components/encyclopedia/EncyclopediaView';
-import { GardenerView } from './components/gardener/GardenerView';
 import { Sidebar } from './components/layout/Sidebar';
-import { InteractiveMapView } from './components/map/InteractiveMapView';
-import { MetaBuildsView } from './components/meta/MetaBuildsView';
-import { GlobalSearchModal } from './components/search/GlobalSearchModal';
-import { TimersView } from './components/timers/TimersView';
-import { GearWorkbenchView } from './components/workbench/GearWorkbenchView';
+import type { PersonalTimer } from './components/timers/TimersView';
 import { META_BUILDS, TIMER_EVENTS } from './data/buildsAndTimers';
 import type { CodexModItem } from './data/mods/modCatalog';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import type { CalculatorPreset, EncyclopediaSubTab, MetaBuild, NavTab, Weapon } from './types/game';
-import type { SearchEntry } from './utils/searchIndex';
+import { playMapAudioTone } from './utils/mapAudio';
 import { readMapUrlParams } from './utils/mapUrlState';
+import type { SearchEntry } from './utils/searchIndex';
 import { getTimerStatus } from './utils/timers';
+
+const MetaBuildsView = lazy(() =>
+  import('./components/meta/MetaBuildsView').then((m) => ({ default: m.MetaBuildsView })),
+);
+const GearWorkbenchView = lazy(() =>
+  import('./components/workbench/GearWorkbenchView').then((m) => ({ default: m.GearWorkbenchView })),
+);
+const InteractiveMapView = lazy(() =>
+  import('./components/map/InteractiveMapView').then((m) => ({ default: m.InteractiveMapView })),
+);
+const EncyclopediaView = lazy(() =>
+  import('./components/encyclopedia/EncyclopediaView').then((m) => ({ default: m.EncyclopediaView })),
+);
+const TimersView = lazy(() =>
+  import('./components/timers/TimersView').then((m) => ({ default: m.TimersView })),
+);
+const GardenerView = lazy(() =>
+  import('./components/gardener/GardenerView').then((m) => ({ default: m.GardenerView })),
+);
+const GlobalSearchModal = lazy(() =>
+  import('./components/search/GlobalSearchModal').then((m) => ({ default: m.GlobalSearchModal })),
+);
+
+function sendBrowserNotification(title: string, body: string) {
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  try {
+    new Notification(title, { body });
+  } catch {
+    // Ignore environments where Notification constructor is unsupported
+  }
+}
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>(() => {
@@ -33,7 +60,18 @@ export function App() {
     weaponSlot?: 'primary' | 'secondary' | 'melee';
     seq: number;
   } | null>(null);
+
+  const [alertsEnabled, setAlertsEnabled] = useLocalStorage<boolean>('oh-alerts-enabled', false);
+  const [personalTimers, setPersonalTimers] = useLocalStorage<PersonalTimer[]>(
+    'oh-personal-timers',
+    [],
+  );
   const [now, setNow] = useState(() => new Date());
+
+  const hasPendingPersonal = useMemo(
+    () => personalTimers.some((pt) => !pt.notified),
+    [personalTimers],
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -49,14 +87,55 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 15_000);
+    const tickMs = alertsEnabled || hasPendingPersonal ? 3_000 : 15_000;
+    const id = window.setInterval(() => setNow(new Date()), tickMs);
     return () => window.clearInterval(id);
-  }, []);
+  }, [alertsEnabled, hasPendingPersonal]);
 
-  const activeEventCount = useMemo(
-    () => TIMER_EVENTS.filter((evt) => getTimerStatus(evt, now).isActive).length,
+  const activeEvents = useMemo(
+    () => TIMER_EVENTS.filter((evt) => getTimerStatus(evt, now).isActive),
     [now],
   );
+  const activeEventCount = activeEvents.length;
+
+  const prevActiveEventIds = useRef<Set<string> | null>(null);
+
+  // Fire chime + browser notification when a scheduled event transitions into Live
+  useEffect(() => {
+    const currentIds = new Set(activeEvents.map((e) => e.id));
+    if (prevActiveEventIds.current === null) {
+      prevActiveEventIds.current = currentIds;
+      return;
+    }
+    const newlyStarted = activeEvents.filter((e) => !prevActiveEventIds.current!.has(e.id));
+    prevActiveEventIds.current = currentIds;
+
+    if (alertsEnabled && newlyStarted.length > 0) {
+      playMapAudioTone('chime');
+      for (const evt of newlyStarted) {
+        sendBrowserNotification(evt.name, evt.description);
+      }
+    }
+  }, [activeEvents, alertsEnabled]);
+
+  // Fire chime + browser notification when a personal timer finishes
+  useEffect(() => {
+    const nowMs = now.getTime();
+    const newlyDone = personalTimers.filter((pt) => !pt.notified && pt.targetEpochMs <= nowMs);
+    if (newlyDone.length === 0) return;
+
+    setPersonalTimers((prev) =>
+      prev.map((pt) => (!pt.notified && pt.targetEpochMs <= nowMs ? { ...pt, notified: true } : pt)),
+    );
+
+    const freshCompletions = newlyDone.filter((pt) => nowMs - pt.targetEpochMs < 60_000);
+    if (alertsEnabled && freshCompletions.length > 0) {
+      playMapAudioTone('chime');
+      for (const pt of freshCompletions) {
+        sendBrowserNotification(`Timer Ready: ${pt.label}`, 'Your Once Human personal timer has finished.');
+      }
+    }
+  }, [now, personalTimers, alertsEnabled, setPersonalTimers]);
 
   const [loadSeq, setLoadSeq] = useState(0);
 
@@ -118,72 +197,89 @@ export function App() {
                   : 'mx-auto max-w-6xl'
           }
         >
-          {activeTab === 'calculator' && (
-            <DpsCalculatorView
-              preset={preset}
-              onChangePreset={(next) => {
-                setPreset(next);
-                setActiveBuildName(null);
-                setActiveMetaBuild(null);
-              }}
-              activeBuildName={activeBuildName}
-              activeMetaBuild={activeMetaBuild}
-              loadSeq={loadSeq}
-              equippedModRequest={equippedModRequest}
-            />
-          )}
+          <Suspense
+            fallback={
+              <div className="py-12 text-center text-[14px] text-sign-dim">Loading line…</div>
+            }
+          >
+            {activeTab === 'calculator' && (
+              <DpsCalculatorView
+                preset={preset}
+                onChangePreset={(next) => {
+                  setPreset(next);
+                  setActiveBuildName(null);
+                  setActiveMetaBuild(null);
+                }}
+                activeBuildName={activeBuildName}
+                activeMetaBuild={activeMetaBuild}
+                loadSeq={loadSeq}
+                equippedModRequest={equippedModRequest}
+              />
+            )}
 
-          {activeTab === 'meta' && <MetaBuildsView onLoadInCalculator={handleLoadMetaBuild} />}
+            {activeTab === 'meta' && <MetaBuildsView onLoadInCalculator={handleLoadMetaBuild} />}
 
-          {activeTab === 'workbench' && (
-            <GearWorkbenchView
-              initialTab="armor"
-              onSimulateWeapon={handleSimulateWeapon}
-            />
-          )}
+            {activeTab === 'workbench' && (
+              <GearWorkbenchView initialTab="armor" onSimulateWeapon={handleSimulateWeapon} />
+            )}
 
-          {activeTab === 'map' && (
-            <InteractiveMapView focusedMarkerId={focusedMapId} onTransfer={handleSearchNavigate} />
-          )}
+            {activeTab === 'map' && (
+              <InteractiveMapView
+                focusedMarkerId={focusedMapId}
+                onTransfer={handleSearchNavigate}
+              />
+            )}
 
-          {activeTab === 'encyclopedia' && (
-            <EncyclopediaView
-              subTab={encSubTab}
-              onChangeSubTab={(t) => {
-                setEncSubTab(t);
-                setHighlightedEncId(null);
-              }}
-              highlightedId={highlightedEncId}
-              onLocateOnMap={(poiId) => {
-                setFocusedMapId(poiId);
-                setActiveTab('map');
-              }}
-              onEquipModInDps={(mod, weaponSlot) => {
-                setEquippedModRequest({ mod, weaponSlot, seq: Date.now() });
-                setActiveTab('calculator');
-              }}
-              onSimulateWeapon={handleSimulateWeapon}
-            />
-          )}
+            {activeTab === 'encyclopedia' && (
+              <EncyclopediaView
+                subTab={encSubTab}
+                onChangeSubTab={(t) => {
+                  setEncSubTab(t);
+                  setHighlightedEncId(null);
+                }}
+                highlightedId={highlightedEncId}
+                onLocateOnMap={(poiId) => {
+                  setFocusedMapId(poiId);
+                  setActiveTab('map');
+                }}
+                onEquipModInDps={(mod, weaponSlot) => {
+                  setEquippedModRequest({ mod, weaponSlot, seq: Date.now() });
+                  setActiveTab('calculator');
+                }}
+                onSimulateWeapon={handleSimulateWeapon}
+              />
+            )}
 
-          {activeTab === 'timers' && <TimersView />}
+            {activeTab === 'timers' && (
+              <TimersView
+                alertsEnabled={alertsEnabled}
+                onChangeAlertsEnabled={setAlertsEnabled}
+                personalTimers={personalTimers}
+                onChangePersonalTimers={setPersonalTimers}
+              />
+            )}
 
-          {activeTab === 'gardener' && (
-            <GardenerView
-              onShowOnMap={(id) => {
-                setFocusedMapId(id);
-                setActiveTab('map');
-              }}
-            />
-          )}
+            {activeTab === 'gardener' && (
+              <GardenerView
+                onShowOnMap={(id) => {
+                  setFocusedMapId(id);
+                  setActiveTab('map');
+                }}
+              />
+            )}
+          </Suspense>
         </div>
       </main>
 
-      <GlobalSearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={handleSearchNavigate}
-      />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <GlobalSearchModal
+            isOpen={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={handleSearchNavigate}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

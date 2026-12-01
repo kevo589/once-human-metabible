@@ -1,9 +1,11 @@
 import Fuse from 'fuse.js';
-import { META_BUILDS } from '../data/buildsAndTimers';
+import { META_BUILDS, TIMER_EVENTS } from '../data/buildsAndTimers';
 import { DEVIATIONS, RECIPES } from '../data/deviationsAndChef';
+import { biomechIcon } from '../data/gameIcons';
+import { FIGHT_UNITS, GARDENER_TOOLS, HOME_UNITS } from '../data/gardenerCatalog';
 import { ARMOR_SETS, MODS } from '../data/gearAndMods';
 import { CLASS_SPECS, ENCOUNTERS } from '../data/mapsAndEncounters';
-import { NALCOTT_POIS } from '../data/nalcottMap';
+import { NALCOTT_POIS, type NalcottPoi } from '../data/nalcottMap';
 import { WEAPONS } from '../data/weapons';
 import type { EncyclopediaSubTab, NavTab } from '../types/game';
 
@@ -11,7 +13,19 @@ export interface SearchEntry {
   id: string;
   title: string;
   subtitle: string;
-  kind: 'Weapon' | 'Armor' | 'Mod' | 'Deviation' | 'Recipe' | 'Meta Build' | 'Map POI' | 'Encounter' | 'Specialization';
+  kind:
+    | 'Weapon'
+    | 'Armor'
+    | 'Mod'
+    | 'Deviation'
+    | 'Recipe'
+    | 'Meta Build'
+    | 'Map POI'
+    | 'Encounter'
+    | 'Specialization'
+    | 'Biomechanical Part'
+    | 'Gardener Tool'
+    | 'Event Timer';
   targetTab: NavTab;
   targetSubTab?: EncyclopediaSubTab;
   targetId: string;
@@ -84,16 +98,54 @@ export function buildSearchEntries(): SearchEntry[] {
       targetId: b.id,
       keywords: `${b.armorSetup} ${b.keyMods.join(' ')} ${b.playstyleNotes}`,
     })),
-    ...NALCOTT_POIS.map((p) => ({
-      id: `p-${p.id}`,
-      scenario: p.scenario,
-      title: p.name,
-      subtitle: `${p.typeLabel} • ${p.region}${p.level ? ` • Lv ${p.level}` : ''}`,
-      kind: 'Map POI' as const,
-      targetTab: 'map' as const,
-      targetId: p.id,
-      keywords: `${p.typeLabel} ${p.region} ${p.near ?? ''} ${p.scenario}`,
+    ...[...HOME_UNITS, ...FIGHT_UNITS].map((u) => ({
+      id: `g-${u.icon}`,
+      title: u.name,
+      subtitle: `Gardener ${u.role} Helper • From ${u.from} (${u.drop})`,
+      kind: 'Biomechanical Part' as const,
+      targetTab: 'gardener' as const,
+      targetId: u.key || u.icon,
+      imageUrl: biomechIcon(u.icon),
+      keywords: `${u.does} ${u.from} ${u.role} biomechanical part gardener isles of abyss`,
     })),
+    ...GARDENER_TOOLS.map((t) => ({
+      id: `gt-${t.name.toLowerCase().replace(/\s+/g, '-')}`,
+      title: t.name,
+      subtitle: `Gardener Tool • ${t.what}`,
+      kind: 'Gardener Tool' as const,
+      targetTab: 'gardener' as const,
+      targetId: t.name,
+      keywords: `${t.what} gardener tool crops soil planter`,
+    })),
+    ...TIMER_EVENTS.map((evt) => ({
+      id: `t-${evt.id}`,
+      title: evt.name,
+      subtitle: `${evt.category} • ${evt.rewards.join(', ')}`,
+      kind: 'Event Timer' as const,
+      targetTab: 'timers' as const,
+      targetId: evt.id,
+      keywords: `${evt.description} ${evt.rewards.join(' ')} ${evt.category} timer reset`,
+    })),
+    ...(() => {
+      const seenPoiKeys = new Set<string>();
+      const uniquePois: typeof NALCOTT_POIS = [];
+      for (const p of NALCOTT_POIS) {
+        const dedupKey = `${p.typeKey}::${p.name}::${p.region}`;
+        if (seenPoiKeys.has(dedupKey)) continue;
+        seenPoiKeys.add(dedupKey);
+        uniquePois.push(p);
+      }
+      return uniquePois.map((p) => ({
+        id: `p-${p.id}`,
+        scenario: p.scenario,
+        title: p.name,
+        subtitle: `${p.typeLabel} • ${p.region}${p.level ? ` • Lv ${p.level}` : ''}`,
+        kind: 'Map POI' as const,
+        targetTab: 'map' as const,
+        targetId: p.id,
+        keywords: `${p.typeLabel} ${p.region} ${p.near ?? ''} ${p.scenario}`,
+      }));
+    })(),
     ...ENCOUNTERS.map((e) => ({
       id: `e-${e.id}`,
       title: e.name,
@@ -127,10 +179,47 @@ const fuse = new Fuse(ALL_ENTRIES, {
   ],
   threshold: 0.35,
   ignoreLocation: true,
+  includeScore: true,
 });
+
+const norm = (s: string) => s.split(' · ')[0].trim().toLowerCase();
+const NON_MAP_ENTRIES = ALL_ENTRIES.filter((e) => e.targetTab !== 'map');
+
+/** Other MetaBible destinations for the same entity as this pin, matched by name or Biomechanical layer. */
+export function findTransfers(poi: NalcottPoi): SearchEntry[] {
+  // Named regions share words with entities ("Lighthouse"), so they never transfer.
+  if (poi.id.startsWith('place-')) return [];
+  const name = norm(poi.name);
+  const direct = name.length >= 3 ? NON_MAP_ENTRIES.filter((e) => norm(e.title) === name) : [];
+  const bioMatches = poi.typeKey.startsWith('bio-')
+    ? NON_MAP_ENTRIES.filter((e) => e.kind === 'Biomechanical Part' && e.targetId === poi.typeKey)
+    : [];
+  const deviationIds = new Set(direct.filter((e) => e.kind === 'Deviation').map((e) => e.targetId));
+  const buildIds = new Set(META_BUILDS.filter((b) => deviationIds.has(b.deviationId)).map((b) => b.id));
+  const builds = NON_MAP_ENTRIES.filter((e) => e.kind === 'Meta Build' && buildIds.has(e.targetId));
+
+  const seen = new Set<string>();
+  const merged: SearchEntry[] = [];
+  for (const entry of [...direct, ...bioMatches, ...builds]) {
+    if (!seen.has(entry.id)) {
+      seen.add(entry.id);
+      merged.push(entry);
+    }
+  }
+  return merged;
+}
 
 export function searchCompanion(query: string, limit = 12): SearchEntry[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
-  return fuse.search(trimmed, { limit }).map((r) => r.item);
+  const raw = fuse.search(trimmed, { limit: limit * 3 });
+  // Keep non-POI exact/top matches ahead of repeated regional POI rows
+  const sorted = [...raw].sort((a, b) => {
+    const scoreDiff = (a.score ?? 0) - (b.score ?? 0);
+    if (Math.abs(scoreDiff) > 0.02) return scoreDiff;
+    const aIsPoi = a.item.kind === 'Map POI' ? 1 : 0;
+    const bIsPoi = b.item.kind === 'Map POI' ? 1 : 0;
+    return aIsPoi - bIsPoi;
+  });
+  return sorted.slice(0, limit).map((r) => r.item);
 }

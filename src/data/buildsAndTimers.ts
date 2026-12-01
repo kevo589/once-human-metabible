@@ -56,7 +56,7 @@ export const TIMER_EVENTS: TimerEvent[] = [
   {
     id: 'evt-daily-cortex',
     name: 'Daily Scenario Reset (Cortex / Commissions / Shop)',
-    category: 'Weekly Reset',
+    category: 'Daily Reset',
     scheduleType: 'daily',
     utcHour: 8,
     offsetMinutes: 0,

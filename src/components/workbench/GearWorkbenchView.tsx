@@ -115,7 +115,6 @@ export function GearWorkbenchView({
     'oh-wb-gathered-v1',
     {},
   );
-  const [, setSavedBuilds] = useLocalStorage<string[]>('oh-wb-saved-builds-v1', []);
 
   // Popovers & Mobile Inspector Drawer
   const [hidePickerOpen, setHidePickerOpen] = useState(false);
@@ -628,9 +627,8 @@ export function GearWorkbenchView({
                   showToast(`Queued Tier ${item.tier} ${item.name}`);
                 }}
                 onSaveToBuild={async (summary) => {
-                  setSavedBuilds((prev) => [summary, ...prev.slice(0, 11)]);
                   await navigator.clipboard?.writeText(summary).catch(() => {});
-                  showToast('Saved to build & copied summary');
+                  showToast('Copied craft summary to clipboard');
                 }}
                 onSimulateWeapon={onSimulateWeapon}
               />
@@ -682,9 +680,8 @@ export function GearWorkbenchView({
                 showToast(`Queued Tier ${item.tier} ${item.name}`);
               }}
               onSaveToBuild={async (summary) => {
-                setSavedBuilds((prev) => [summary, ...prev.slice(0, 11)]);
                 await navigator.clipboard?.writeText(summary).catch(() => {});
-                showToast('Saved to build & copied summary');
+                showToast('Copied craft summary to clipboard');
               }}
               onSimulateWeapon={onSimulateWeapon}
               isMobileSheet

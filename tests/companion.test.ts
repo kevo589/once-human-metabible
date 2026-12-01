@@ -57,7 +57,7 @@ import {
   WeaponSchema,
 } from '../src/schemas/gameData';
 import { calculateDps } from '../src/utils/dpsCalculator';
-import { searchCompanion } from '../src/utils/searchIndex';
+import { findTransfers, searchCompanion } from '../src/utils/searchIndex';
 import { formatCountdown, getTimerStatus } from '../src/utils/timers';
 
 describe('Once Human game data schemas', () => {
@@ -171,6 +171,21 @@ describe('Fuzzy Search & Timers', () => {
 
     const blackfellHits = searchCompanion('Blackfell');
     expect(blackfellHits.some((h) => h.kind === 'Map POI')).toBe(true);
+  });
+
+  it('indexes Gardener parts, tools, and event timers and links Biomech map pins to Gardener', async () => {
+    const diggerHits = searchCompanion('Digger');
+    expect(diggerHits.some((h) => h.kind === 'Biomechanical Part' && h.targetTab === 'gardener')).toBe(true);
+
+    const toolHits = searchCompanion('Soil Solution');
+    expect(toolHits.some((h) => h.kind === 'Gardener Tool' && h.targetTab === 'gardener')).toBe(true);
+
+    const timerHits = searchCompanion('Cargo Scramble');
+    expect(timerHits.some((h) => h.kind === 'Event Timer' && h.targetTab === 'timers')).toBe(true);
+
+    const morphicPin = NALCOTT_POIS.find((p) => p.typeKey === 'bio-morphic')!;
+    const transfers = findTransfers(morphicPin);
+    expect(transfers.some((t) => t.kind === 'Biomechanical Part' && t.targetTab === 'gardener')).toBe(true);
   });
 
   it('computes active and next intervals accurately', () => {
