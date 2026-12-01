@@ -1,31 +1,14 @@
 import { ArrowRight, CheckCircle2, Circle, Copy, Link2, X } from 'lucide-react';
 import { useMemo } from 'react';
-import { META_BUILDS } from '../../data/buildsAndTimers';
 import { MAP_DROP_TABLES } from '../../data/mapCatalog';
 import type { NalcottPoi } from '../../data/nalcottMap';
 import { buildMapShareUrl } from '../../utils/mapUrlState';
-import { buildSearchEntries, type SearchEntry } from '../../utils/searchIndex';
+import { findTransfers, type SearchEntry } from '../../utils/searchIndex';
 import { NAV_LINES, RouteBullet } from '../layout/Sidebar';
 import { GAME_ICONS, GameIcon } from '../../data/gameIcons';
 import { CategoryGlyph } from './mapIcons';
 
-const norm = (s: string) => s.split(' · ')[0].trim().toLowerCase();
-
-let nonMapEntries: SearchEntry[] | null = null;
-
-/** Other MetaBible destinations for the same entity as this pin, matched by name. */
-export function findTransfers(poi: NalcottPoi): SearchEntry[] {
-  nonMapEntries ??= buildSearchEntries().filter((e) => e.targetTab !== 'map');
-  // Named regions share words with entities ("Lighthouse"), so they never transfer.
-  if (poi.id.startsWith('place-')) return [];
-  const name = norm(poi.name);
-  if (name.length < 3) return [];
-  const direct = nonMapEntries.filter((e) => norm(e.title) === name);
-  const deviationIds = new Set(direct.filter((e) => e.kind === 'Deviation').map((e) => e.targetId));
-  const buildIds = new Set(META_BUILDS.filter((b) => deviationIds.has(b.deviationId)).map((b) => b.id));
-  const builds = nonMapEntries.filter((e) => e.kind === 'Meta Build' && buildIds.has(e.targetId));
-  return [...direct, ...builds];
-}
+export { findTransfers };
 
 interface StationSignProps {
   poi: NalcottPoi;

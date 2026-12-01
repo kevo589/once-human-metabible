@@ -276,7 +276,7 @@ export const MetaBuildSchema = z.object({
 export const TimerEventSchema = z.object({
   id: z.string(),
   name: z.string(),
-  category: z.enum(['World Event', 'Prime War', 'Weekly Reset', 'Vendor Reset']),
+  category: z.enum(['World Event', 'Prime War', 'Daily Reset', 'Weekly Reset', 'Vendor Reset']),
   scheduleType: z.enum(['interval', 'daily', 'weekly']),
   intervalMinutes: z.number().int().positive().optional(),
   offsetMinutes: z.number().int().min(0).default(0),

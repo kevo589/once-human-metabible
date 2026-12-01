@@ -1,20 +1,38 @@
 import { useEffect, useState } from 'react';
-import { Bell, BellOff, Clock, Plus, Trash2 } from 'lucide-react';
 import { TIMER_EVENTS } from '../../data/buildsAndTimers';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { GameIcon } from '../../data/gameIcons';
+import { cn } from '../../utils/cn';
+import { playMapAudioTone } from '../../utils/mapAudio';
 import { formatCountdown, getTimerStatus } from '../../utils/timers';
-import { Pill } from '../common/Badge';
 
-interface PersonalTimer {
+export interface PersonalTimer {
   id: string;
   label: string;
   targetEpochMs: number;
+  notified?: boolean;
 }
 
-export function TimersView() {
+interface TimersViewProps {
+  alertsEnabled: boolean;
+  onChangeAlertsEnabled: (next: boolean) => void;
+  personalTimers: PersonalTimer[];
+  onChangePersonalTimers: React.Dispatch<React.SetStateAction<PersonalTimer[]>>;
+}
+
+const QUICK_PRESETS: ReadonlyArray<{ label: string; minutes: number; tag: string }> = [
+  { label: 'Starchrom Purification', minutes: 5, tag: '5m' },
+  { label: 'Scorcher Smelt Queue', minutes: 15, tag: '15m' },
+  { label: 'Brewing Barrel Batch', minutes: 20, tag: '20m' },
+  { label: 'Wild Crops Expiry', minutes: 7 * 24 * 60, tag: '7d' },
+];
+
+export function TimersView({
+  alertsEnabled,
+  onChangeAlertsEnabled,
+  personalTimers,
+  onChangePersonalTimers,
+}: TimersViewProps) {
   const [now, setNow] = useState(() => new Date());
-  const [alertsEnabled, setAlertsEnabled] = useLocalStorage<boolean>('oh-alerts-enabled', false);
-  const [personalTimers, setPersonalTimers] = useLocalStorage<PersonalTimer[]>('oh-personal-timers', []);
   const [customLabel, setCustomLabel] = useState('');
   const [customMinutes, setCustomMinutes] = useState(30);
 
@@ -24,161 +42,214 @@ export function TimersView() {
   }, []);
 
   const toggleAlerts = async () => {
-    if (!alertsEnabled && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-      await Notification.requestPermission();
+    const next = !alertsEnabled;
+    if (next) {
+      playMapAudioTone('ping');
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try {
+          await Notification.requestPermission();
+        } catch {
+          // Ignore blocked permission prompts
+        }
+      }
     }
-    setAlertsEnabled((v) => !v);
+    onChangeAlertsEnabled(next);
   };
 
-  const handleAddPersonalTimer = () => {
-    const mins = Math.max(1, Math.min(1440, customMinutes));
-    const label = customLabel.trim() || `Territory Timer (${mins}m)`;
-    setPersonalTimers((prev) => [
-      { id: `pt-${Date.now()}`, label, targetEpochMs: Date.now() + mins * 60_000 },
+  const addTimer = (rawLabel: string, rawMinutes: number) => {
+    const mins = Math.max(1, Math.min(10_080, Math.round(rawMinutes) || 1));
+    const label = rawLabel.trim() || `Territory Timer (${mins}m)`;
+    onChangePersonalTimers((prev) => [
+      { id: `pt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, label, targetEpochMs: Date.now() + mins * 60_000 },
       ...prev,
     ]);
+  };
+
+  const handleAddPersonalTimer = (e: React.FormEvent) => {
+    e.preventDefault();
+    addTimer(customLabel, customMinutes);
     setCustomLabel('');
   };
 
+  const permissionBlocked =
+    alertsEnabled && typeof Notification !== 'undefined' && Notification.permission === 'denied';
+
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b border-obsidian-800 pb-4 sm:flex-row sm:items-center">
+    <div className="mx-auto max-w-[1080px] pb-16">
+      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-xl font-semibold text-white">Event & Reset Timers</h1>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Countdowns for Cargo Scramble, Public Crisis waves, Prime Wars, and daily/weekly resets.
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.015em] md:text-[34px]">
+            Event &amp; Reset Timers
+          </h1>
+          <p className="mt-2 max-w-[58ch] text-[15px] text-sign-mute">
+            Live schedules for Cargo Scramble, Public Crisis waves, Prime Wars, and server resets.
           </p>
         </div>
 
         <button
           type="button"
           onClick={toggleAlerts}
-          className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+          aria-pressed={alertsEnabled}
+          className={cn(
+            'inline-flex h-9 shrink-0 items-center gap-2 self-start rounded-md border-2 px-3 text-[13px] font-semibold transition-colors sm:self-auto',
             alertsEnabled
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-              : 'border-obsidian-800 bg-obsidian-900 text-slate-300 hover:text-white'
-          }`}
+              ? 'border-sign-white bg-sign-white text-sign-black'
+              : 'border-sign-seam bg-sign-black text-sign-mute hover:border-sign-white hover:text-sign-white',
+          )}
         >
-          {alertsEnabled ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
-          {alertsEnabled ? 'Alerts Armed' : 'Enable Alerts'}
+          <GameIcon id="nav-timers" size={18} />
+          {alertsEnabled ? 'Alerts On (Chime + Browser)' : 'Enable Alerts'}
         </button>
-      </div>
+      </header>
+
+      {permissionBlocked && (
+        <p className="mt-4 rounded-md border-2 border-line-workbench p-3 text-[13px] text-sign-white">
+          Browser notifications are blocked for this site — audio chimes will still play while MetaBible is open.
+        </p>
+      )}
+
+      <h2 className="mb-4 mt-8 border-b-[3px] border-sign-white pb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-sign-mute">
+        Scheduled Events &amp; Resets
+      </h2>
 
       <div className="grid gap-3 md:grid-cols-2">
         {TIMER_EVENTS.map((evt) => {
           const status = getTimerStatus(evt, now);
           return (
-            <div
+            <article
               key={evt.id}
-              className={`rounded-xl border p-4 transition ${
-                status.isActive
-                  ? 'border-emerald-500/35 bg-obsidian-900/90'
-                  : 'border-obsidian-800 bg-obsidian-900/60'
-              }`}
+              className={cn(
+                'flex flex-col justify-between rounded-md border-2 bg-sign-panel p-4',
+                status.isActive ? 'border-line-timers' : 'border-sign-seam',
+              )}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Pill>{evt.category}</Pill>
-                    {status.isActive && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                        Live
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-sm border border-sign-seam px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-sign-mute">
+                        {evt.category}
                       </span>
-                    )}
+                      {status.isActive && (
+                        <span className="rounded-sm bg-sign-white px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-sign-black">
+                          Live
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-2 text-[16px] font-bold text-sign-white">{evt.name}</h3>
                   </div>
-                  <h2 className="mt-2 text-sm font-semibold text-white">{evt.name}</h2>
+
+                  <div className="shrink-0 text-right">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sign-dim">
+                      {status.isActive ? 'Ends in' : 'Starts in'}
+                    </div>
+                    <div className="mt-0.5 font-mono text-[20px] font-bold tabular-nums text-sign-white">
+                      {formatCountdown(
+                        status.isActive ? status.secondsRemainingActive : status.secondsUntilNext,
+                      )}
+                    </div>
+                  </div>
                 </div>
 
-                <div className="text-right">
-                  <div className="text-[10px] uppercase tracking-wider text-slate-500">
-                    {status.isActive ? 'Ends in' : 'Starts in'}
-                  </div>
-                  <div
-                    className={`font-mono text-lg font-semibold ${
-                      status.isActive ? 'text-emerald-300' : 'text-slate-100'
-                    }`}
-                  >
-                    {formatCountdown(
-                      status.isActive ? status.secondsRemainingActive : status.secondsUntilNext,
-                    )}
-                  </div>
-                </div>
+                <p className="mt-2 text-[13px] text-sign-mute">{evt.description}</p>
               </div>
 
-              <p className="mt-2 text-xs text-slate-400">{evt.description}</p>
-
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-obsidian-800 pt-2.5 text-[11px] text-slate-500">
-                <span>{evt.rewards.join(' · ')}</span>
-                <span className="shrink-0">
-                  Next: {status.nextStartDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-sign-seam pt-2.5 text-[12px] text-sign-dim">
+                <span className="truncate">{evt.rewards.join(' · ')}</span>
+                <span className="shrink-0 font-semibold text-sign-mute">
+                  {status.isActive ? 'Started ' : 'Next '}
+                  {status.nextStartDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
 
-      <div className="rounded-xl border border-obsidian-800 bg-obsidian-900/60 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
-          <Clock className="h-3.5 w-3.5" />
-          Personal Timers
-        </h2>
+      <h2 className="mb-4 mt-10 border-b-[3px] border-sign-white pb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-sign-mute">
+        Personal Timers
+      </h2>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+      <div className="rounded-md border-2 border-sign-seam bg-sign-panel p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-sign-dim">
+            Quick start:
+          </span>
+          {QUICK_PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => addTimer(p.label, p.minutes)}
+              className="h-9 rounded-md border-2 border-sign-seam bg-sign-black px-3 text-[13px] font-semibold text-sign-mute transition-colors hover:border-sign-white hover:text-sign-white"
+            >
+              {p.label} · {p.tag}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleAddPersonalTimer} className="mt-3 flex flex-wrap gap-2">
           <input
             type="text"
             value={customLabel}
             onChange={(e) => setCustomLabel(e.target.value)}
-            placeholder="e.g. Brewing Barrel, Purification, Stardust Pump"
-            className="min-w-[220px] flex-1 rounded-lg border border-obsidian-800 bg-obsidian-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-obsidian-600"
+            placeholder="Label (e.g. Stardust Pump, Acid Batch, Falling Ember Crop)"
+            aria-label="Personal timer label"
+            className="h-10 min-w-[220px] flex-1 rounded-md border border-sign-seam bg-sign-raised px-3 text-[13px] text-sign-white placeholder:text-sign-dim"
           />
           <input
             type="number"
             min={1}
-            max={1440}
+            max={10080}
             value={customMinutes}
             onChange={(e) => setCustomMinutes(Number(e.target.value))}
-            className="w-20 rounded-lg border border-obsidian-800 bg-obsidian-950 px-2.5 py-1.5 text-xs text-white outline-none"
+            aria-label="Duration in minutes"
+            className="h-10 w-24 rounded-md border border-sign-seam bg-sign-raised px-3 text-[13px] tabular-nums text-sign-white"
           />
           <button
-            type="button"
-            onClick={handleAddPersonalTimer}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-obsidian-700 bg-obsidian-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-obsidian-700"
+            type="submit"
+            className="inline-flex h-10 items-center justify-center rounded-md border-2 border-sign-white bg-sign-black px-4 text-[14px] font-semibold text-sign-white transition-colors hover:bg-sign-white hover:text-sign-black"
           >
-            <Plus className="h-3.5 w-3.5" />
-            Start (min)
+            + Start (min)
           </button>
-        </div>
+        </form>
 
         {personalTimers.length > 0 && (
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 divide-y divide-sign-seam border-t border-sign-seam">
             {personalTimers.map((pt) => {
               const remSec = Math.max(0, Math.ceil((pt.targetEpochMs - now.getTime()) / 1000));
               const done = remSec === 0;
               return (
-                <div
-                  key={pt.id}
-                  className="flex items-center justify-between rounded-lg border border-obsidian-800 bg-obsidian-950/60 px-3 py-2 text-xs"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate font-medium text-slate-200">{pt.label}</div>
-                    <div className={`font-mono text-xs ${done ? 'text-amber-300' : 'text-slate-400'}`}>
-                      {done ? 'READY' : formatCountdown(remSec)}
-                    </div>
+                <li key={pt.id} className="flex items-center justify-between gap-3 py-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    {done && (
+                      <span className="rounded-sm bg-sign-white px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-sign-black">
+                        Ready
+                      </span>
+                    )}
+                    <span className="truncate text-[14px] font-semibold text-sign-white">{pt.label}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setPersonalTimers((prev) => prev.filter((x) => x.id !== pt.id))}
-                    className="text-slate-500 hover:text-rose-400"
-                    aria-label={`Remove ${pt.label}`}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span
+                      className={cn(
+                        'font-mono text-[14px] font-bold tabular-nums',
+                        done ? 'text-sign-white' : 'text-sign-mute',
+                      )}
+                    >
+                      {done ? '00:00:00' : formatCountdown(remSec)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onChangePersonalTimers((prev) => prev.filter((x) => x.id !== pt.id))}
+                      aria-label={`Remove ${pt.label}`}
+                      className="rounded-md border border-sign-seam px-2 py-1 text-[12px] font-semibold text-sign-mute transition-colors hover:border-sign-white hover:text-sign-white"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </div>
     </div>
