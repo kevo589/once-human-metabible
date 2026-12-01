@@ -7,3 +7,6 @@ dist-ssr
 .env.*
 !.env.example
 coverage
+
+# Raw third-party TH.GL downloads for scripts/map-data (see scripts/map-data/README.md)
+scripts/map-data/thgl-data/
