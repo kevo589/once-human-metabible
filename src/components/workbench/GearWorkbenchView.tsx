@@ -243,10 +243,10 @@ export function GearWorkbenchView({
           : weaponSlot;
 
   return (
-    <div className="relative rounded-2xl border border-white/[0.08] bg-[#0f1417] text-slate-100 shadow-2xl">
+    <div className="relative rounded-md border-2 border-sign-seam bg-sign-black text-sign-white">
       {/* Top Navigation Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#141a1e]/95 px-4">
-        <nav className="flex items-center gap-1 sm:gap-4" aria-label="Gear Workbench tabs">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-sign-white bg-sign-black px-4 py-3">
+        <nav className="flex flex-wrap items-center gap-2" aria-label="Gear Workbench tabs">
           {[
             { id: 'weapon' as const, label: 'Weapon Crafting' },
             { id: 'armor' as const, label: 'Armor Crafting' },
@@ -263,36 +263,35 @@ export function GearWorkbenchView({
                   setHidePickerOpen(false);
                   setGenePickerOpen(false);
                 }}
-                className={`relative py-3.5 text-xs font-semibold tracking-wide transition sm:text-sm ${
-                  active ? 'text-[#3ee6c5]' : 'text-slate-400 hover:text-white'
+                className={`h-9 rounded-md border-2 px-3 text-[13px] font-semibold transition-colors ${
+                  active
+                    ? 'border-sign-white bg-sign-white text-sign-black'
+                    : 'border-sign-seam bg-sign-black text-sign-mute hover:border-sign-white hover:text-sign-white'
                 }`}
               >
                 {tab.label}
-                {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#3ee6c5] shadow-[0_0_12px_#3ee6c5]" />
-                )}
               </button>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-3 py-2">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setActiveTab('queue')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-300 transition hover:bg-amber-500/20"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border-2 border-line-workbench bg-sign-panel px-2.5 font-mono text-[12px] font-bold text-line-workbench transition-colors hover:border-sign-white"
             title="Queued Energy Links Total"
           >
             <Package className="h-3.5 w-3.5" />
             <span>{totalQueuedEl.toLocaleString()} EL</span>
           </button>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0f1417] px-2.5 py-1 text-[11px] text-slate-300">
+          <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border-2 border-sign-seam bg-sign-panel px-2.5 text-[12px] font-semibold text-sign-mute hover:border-sign-white hover:text-sign-white">
             <input
               type="checkbox"
               checked={inventoryMode}
               onChange={(e) => setInventoryMode(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#3ee6c5]"
+              className="h-3.5 w-3.5 accent-line-workbench"
             />
             <span>Inventory Mode</span>
           </label>
@@ -580,10 +579,10 @@ export function GearWorkbenchView({
                   <button
                     type="button"
                     onClick={() => setMobileInspectorOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#3ee6c5]/50 bg-[#1db99b]/15 px-3 py-1.5 text-xs font-semibold text-[#3ee6c5] lg:hidden"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md border-2 border-sign-white bg-sign-black px-3 text-[13px] font-semibold text-sign-white lg:hidden"
                   >
-                    <Crosshair className="h-3.5 w-3.5" />
-                    Inspect & Craft
+                    <Crosshair className="h-3.5 w-3.5 text-line-workbench" />
+                    Inspect &amp; Craft
                   </button>
                 </div>
               </div>
@@ -726,8 +725,8 @@ export function GearWorkbenchView({
 
       {/* Toast Feedback */}
       {toastMsg && (
-        <div className="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-[#3ee6c5]/50 bg-[#141a1e]/95 px-3.5 py-2 text-xs font-medium text-[#3ee6c5] shadow-2xl">
-          <Check className="h-3.5 w-3.5" />
+        <div className="pointer-events-none fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-md border-2 border-sign-white bg-sign-black px-3.5 py-2 text-[13px] font-semibold text-sign-white md:bottom-5">
+          <Check className="h-3.5 w-3.5 text-line-workbench" />
           <span>{toastMsg}</span>
         </div>
       )}

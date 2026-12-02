@@ -423,15 +423,91 @@ export function DpsCalculatorView({
         </section>
 
         <section aria-label="Character sheet" className="min-w-0">
-          <div className="hidden items-end justify-between gap-4 border-b-[3px] border-sign-white pb-4 lg:flex">
-            <DpsReadout />
-            <button
-              type="button"
-              onClick={() => setMathOpen(true)}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md bg-sign-white px-4 text-[14px] font-semibold text-black hover:bg-white"
-            >
-              <Calculator className="h-4 w-4" /> Math
-            </button>
+          {/* Desktop DPS Sign Header Card + Visual Damage Share Bar */}
+          <div className="hidden overflow-hidden rounded-md border-2 border-sign-seam bg-sign-black lg:block">
+            <div className="flex items-end justify-between gap-4 bg-sign-white px-5 py-4 text-sign-black">
+              <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3a3b38]">
+                    Sustained DPS
+                  </div>
+                  <div className="font-mono text-[36px] font-extrabold leading-none tracking-[-0.02em]">
+                    {dps.sustainedDps.toLocaleString()}
+                  </div>
+                  <div className="mt-1 text-[13px] font-semibold">
+                    {delta(dps.sustainedDps, baselineSnapshot?.dps.sustainedDps)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3a3b38]">
+                    Burst DPS
+                  </div>
+                  <div className="font-mono text-[28px] font-extrabold leading-none tracking-[-0.02em]">
+                    {dps.burstDps.toLocaleString()}
+                  </div>
+                  <div className="mt-1 text-[13px] font-semibold">
+                    {delta(dps.burstDps, baselineSnapshot?.dps.burstDps)}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMathOpen(true)}
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border-2 border-sign-black bg-sign-black px-4 text-[14px] font-semibold text-sign-white transition-colors hover:bg-[#18191a]"
+              >
+                <Calculator className="h-4 w-4" /> Math
+              </button>
+            </div>
+
+            {(() => {
+              const total = Math.max(1, dps.burstDps);
+              const kwPct = Math.round((dps.keywordProcDps / total) * 100);
+              const devPct = Math.round((dps.deviationDps / total) * 100);
+              const bulletPct = Math.max(0, 100 - kwPct - devPct);
+              return (
+                <div className="border-t border-sign-seam bg-sign-panel px-5 py-3">
+                  <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.1em] text-sign-mute">
+                    <span>Where your damage comes from</span>
+                    <span className="font-mono text-sign-dim">
+                      {stats.activeWeapon.archetype}
+                    </span>
+                  </div>
+                  <div
+                    className="flex h-3 w-full gap-0.5 overflow-hidden rounded-sm bg-sign-raised"
+                    role="img"
+                    aria-label={`Damage share: ${bulletPct}% direct weapon, ${kwPct}% ${stats.activeWeapon.archetype}, ${devPct}% deviation`}
+                  >
+                    {bulletPct > 0 && (
+                      <div className="h-full rounded-sm bg-sign-white" style={{ width: `${bulletPct}%` }} />
+                    )}
+                    {kwPct > 0 && (
+                      <div className="h-full rounded-sm bg-line-dps" style={{ width: `${kwPct}%` }} />
+                    )}
+                    {devPct > 0 && (
+                      <div className="h-full rounded-sm bg-line-workbench" style={{ width: `${devPct}%` }} />
+                    )}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] font-semibold text-sign-mute">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-sm bg-sign-white" />
+                      Weapon {bulletPct}%
+                    </span>
+                    {kwPct > 0 && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-sm bg-line-dps" />
+                        {stats.activeWeapon.archetype} {kwPct}%
+                      </span>
+                    )}
+                    {devPct > 0 && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-sm bg-line-workbench" />
+                        Deviation {devPct}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           <div className="flex items-center justify-between gap-3 border-b border-sign-seam py-3">
