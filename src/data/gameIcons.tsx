@@ -69,6 +69,7 @@ export const GAME_ICONS: Record<string, Rect> = {
   'facility-spot': [200, 1388, 64, 64], // Advanced Gear Workbench (fallback & sidebar legend icon)
 
   // Feature lines in the top band
+  'nav-discover': [528, 1652, 60, 60], // Worldstone
   'nav-calculator': [1520, 1388, 64, 64], // Lv. 1 Assault Rifle (turret)
   'nav-meta': [1520, 1520, 64, 64], // Booster
   'nav-workbench': [200, 1388, 64, 64], // Advanced Gear Workbench

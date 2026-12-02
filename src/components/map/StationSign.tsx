@@ -51,25 +51,25 @@ export function StationSign({
       key={poi.id}
       aria-label={`${poi.name} details`}
       onClick={(e) => e.stopPropagation()}
-      className="station-sign pointer-events-auto absolute inset-x-0 bottom-0 z-[1200] flex max-h-[62%] flex-col overflow-hidden rounded-t-md border-t-[3px] border-sign-white bg-sign-black md:inset-x-auto md:bottom-auto md:right-3 md:top-[60px] md:max-h-[calc(100%-76px)] md:w-[360px] md:rounded-md md:border md:border-sign-seam"
+      className="station-sign pointer-events-auto absolute inset-x-0 bottom-0 z-[1200] flex max-h-[62%] flex-col overflow-hidden rounded-t-2xl border-t border-sign-seam bg-sign-black shadow-2xl md:inset-x-auto md:bottom-auto md:right-3 md:top-[60px] md:max-h-[calc(100%-76px)] md:w-[360px] md:rounded-2xl md:border md:border-sign-seam"
     >
-      <div className="flex items-start gap-3 bg-sign-white px-4 py-3.5 text-black">
+      <div className="flex items-start gap-3 bg-sleek-primary px-4 py-3.5 text-sleek-on-primary">
         {poi.imageUrl ? (
-          <img src={poi.imageUrl} alt="" className="h-12 w-12 shrink-0 rounded-sm bg-black object-cover" />
+          <img src={poi.imageUrl} alt="" className="h-12 w-12 shrink-0 rounded-xl bg-[#121716] object-cover" />
         ) : (
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-sm bg-black">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#121716]">
             {GAME_ICONS[poi.iconKey ?? poi.typeKey] ? (
-              <GameIcon id={poi.iconKey ?? poi.typeKey} size={40} />
+              <GameIcon id={poi.iconKey ?? poi.typeKey} size={38} />
             ) : (
               <CategoryGlyph typeKey={poi.typeKey} color={poi.color} />
             )}
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h2 className="text-[22px] font-extrabold leading-tight tracking-[-0.015em] [text-wrap:balance]">
+          <h2 className="font-display text-[20px] font-bold leading-tight tracking-[-0.015em] [text-wrap:balance]">
             {title}
           </h2>
-          <p className="mt-1 text-[14px] font-medium text-[#3a3b38]">
+          <p className="mt-1 text-[13px] font-medium opacity-85">
             {poi.typeLabel} · {poi.region}
             {place && <> · {place}</>}
           </p>

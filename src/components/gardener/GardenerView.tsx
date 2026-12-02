@@ -64,8 +64,8 @@ function UnitRow({ u, onShow }: { u: Unit; onShow: (id: string) => void }) {
     <li className="flex items-center gap-3 border-b border-sign-seam py-3">
       <span
         aria-hidden
-        className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-[3px] bg-sign-black"
-        style={{ borderColor: u.key ? pinColor(u.key) : '#8a8b87' }}
+        className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-[3px] bg-[#121716]"
+        style={{ borderColor: u.key ? pinColor(u.key) : '#6e7977' }}
       >
         <img src={biomechIcon(u.icon)} alt="" width={46} height={46} />
       </span>
