@@ -207,54 +207,54 @@ export function CraftingInspectorPanel({
         <div>
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold tracking-wide text-white">{activeName} B.P.</h2>
+              <h2 className="text-base font-bold tracking-wide text-sign-white">{activeName} B.P.</h2>
               <button
                 type="button"
                 onClick={() => setSetBonusOpen((v) => !v)}
-                className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#3ee6c5] hover:underline"
+                className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-sleek-primary hover:underline"
               >
                 <span>{activeSubtitle}</span>
                 <Info className="h-3 w-3" />
               </button>
             </div>
-            <span className="rounded border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300">
+            <span className="rounded-full border border-sign-seam bg-sign-panel px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sign-mute">
               {mode === 'armor' ? selectedArmor!.rarity : selectedWeapon!.rarity}
             </span>
           </div>
 
-          <div className="mt-2 flex items-center justify-between rounded-lg border border-white/[0.06] bg-[#0f1417]/75 px-3 py-1.5">
+          <div className="mt-2 flex items-center justify-between rounded-xl border border-sign-seam bg-sign-panel px-3 py-1.5">
             <StarRatingDisplay
               stars={stars}
               interactive
               onSelect={onChangeStars}
               size="md"
             />
-            <span className="font-mono text-[10px] text-[#3ee6c5]">
+            <span className="font-mono text-[10.5px] font-semibold text-sleek-primary">
               {stars}★ (+{(stars - 1) * 5}% Stats)
             </span>
           </div>
 
           {setBonusOpen && (
-            <div className="mt-2 space-y-1.5 rounded-lg border border-[#3ee6c5]/30 bg-[#0f1417] p-2.5 text-[11px] text-slate-300">
+            <div className="mt-2 space-y-1.5 rounded-xl border border-sleek-primary/30 bg-sign-panel p-2.5 text-[11px] text-sign-mute">
               {mode === 'armor' && selectedArmor ? (
                 <>
                   {selectedArmor.onePieceBonus && (
-                    <div><strong className="text-white">1pc:</strong> {selectedArmor.onePieceBonus}</div>
+                    <div><strong className="text-sign-white">1pc:</strong> {selectedArmor.onePieceBonus}</div>
                   )}
                   {selectedArmor.twoPieceBonus && (
-                    <div><strong className="text-white">2pc:</strong> {selectedArmor.twoPieceBonus}</div>
+                    <div><strong className="text-sign-white">2pc:</strong> {selectedArmor.twoPieceBonus}</div>
                   )}
                   {selectedArmor.threePieceBonus && (
-                    <div><strong className="text-white">3pc:</strong> {selectedArmor.threePieceBonus}</div>
+                    <div><strong className="text-sign-white">3pc:</strong> {selectedArmor.threePieceBonus}</div>
                   )}
                   {selectedArmor.fourPieceBonus && (
-                    <div><strong className="text-white">4pc:</strong> {selectedArmor.fourPieceBonus}</div>
+                    <div><strong className="text-sign-white">4pc:</strong> {selectedArmor.fourPieceBonus}</div>
                   )}
                   {!selectedArmor.onePieceBonus && <div>{selectedArmor.effectSummary}</div>}
                 </>
               ) : (
                 <div>
-                  <strong className="text-white">{selectedWeapon!.archetype}:</strong>{' '}
+                  <strong className="text-sign-white">{selectedWeapon!.archetype}:</strong>{' '}
                   {selectedWeapon!.trait}
                 </div>
               )}
@@ -264,38 +264,38 @@ export function CraftingInspectorPanel({
 
         {/* 3. Basic Stats Block */}
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
-            <span className="h-3 w-0.5 bg-[#3ee6c5]" />
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-sign-mute">
+            <span className="h-3 w-0.5 rounded-full bg-sleek-primary" />
             <span>Basic Stats</span>
           </div>
 
           {mode === 'armor' && armorCraft && slotKey && (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2.5">
-                  <div className="text-[10px] text-slate-400">HP</div>
-                  <div className="mt-0.5 font-mono text-sm font-bold text-white">
+                <div className="rounded-xl border border-sign-seam bg-sign-panel p-2.5">
+                  <div className="text-[10px] font-medium text-sign-dim">HP</div>
+                  <div className="mt-0.5 font-mono text-sm font-bold text-sign-white">
                     {armorCraft.baseHp}
                   </div>
                   {armorCraft.bonusHp > 0 && (
-                    <div className="font-mono text-[10px] font-semibold text-[#3ee6c5]">
+                    <div className="font-mono text-[10px] font-semibold text-sleek-primary">
                       +{armorCraft.bonusHp}↑
                     </div>
                   )}
                 </div>
-                <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2.5">
-                  <div className="text-[10px] text-slate-400">Pollution Res</div>
-                  <div className="mt-0.5 font-mono text-sm font-bold text-white">
+                <div className="rounded-xl border border-sign-seam bg-sign-panel p-2.5">
+                  <div className="text-[10px] font-medium text-sign-dim">Pollution Res</div>
+                  <div className="mt-0.5 font-mono text-sm font-bold text-sign-white">
                     {armorCraft.basePollutionResist}
                   </div>
                 </div>
-                <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2.5">
-                  <div className="text-[10px] text-slate-400">Psi Intensity</div>
-                  <div className="mt-0.5 font-mono text-sm font-bold text-white">
+                <div className="rounded-xl border border-sign-seam bg-sign-panel p-2.5">
+                  <div className="text-[10px] font-medium text-sign-dim">Psi Intensity</div>
+                  <div className="mt-0.5 font-mono text-sm font-bold text-sign-white">
                     {armorCraft.basePsiIntensity}
                   </div>
                   {armorCraft.bonusPsiIntensity > 0 && (
-                    <div className="font-mono text-[10px] font-semibold text-[#3ee6c5]">
+                    <div className="font-mono text-[10px] font-semibold text-sleek-primary">
                       +{armorCraft.bonusPsiIntensity}↑
                     </div>
                   )}
@@ -303,14 +303,14 @@ export function CraftingInspectorPanel({
               </div>
 
               {/* Active Hide / Wool & Gene Fabric Perk Pill */}
-              <div className="space-y-1 rounded-lg border border-[#3ee6c5]/25 bg-[#1db99b]/10 px-3 py-2 text-[11px]">
+              <div className="space-y-1 rounded-xl border border-sleek-primary/30 bg-sleek-primary-tint px-3 py-2 text-[11px]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#3ee6c5]">{armorCraft.selectedHide.name}</span>
-                  <span className="text-[10px] uppercase text-slate-400">{selectedArmor!.slot}</span>
+                  <span className="font-bold text-sleek-primary">{armorCraft.selectedHide.name}</span>
+                  <span className="text-[10px] font-semibold uppercase text-sleek-on-primary-tint/70">{selectedArmor!.slot}</span>
                 </div>
-                <div className="text-slate-200">{armorCraft.selectedHide.effects[slotKey]}</div>
+                <div className="font-medium text-sleek-on-primary-tint">{armorCraft.selectedHide.effects[slotKey]}</div>
                 {armorCraft.supportsGeneFabric && armorCraft.selectedGeneFabric.id !== 'none' && (
-                  <div className="border-t border-white/[0.08] pt-1 text-amber-200">
+                  <div className="border-t border-sleek-primary/20 pt-1 text-sleek-secondary">
                     <strong>{armorCraft.selectedGeneFabric.name}:</strong>{' '}
                     {armorCraft.selectedGeneFabric.effect}
                     {slotKey === 'top' && armorCraft.selectedGeneFabric.topBonus
@@ -324,45 +324,45 @@ export function CraftingInspectorPanel({
 
           {mode === 'weapon' && selectedWeapon && weaponCraft && (
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2.5">
-                <div className="text-[10px] text-slate-400">ATK / DMG</div>
-                <div className="mt-0.5 font-mono text-sm font-bold text-white">
+              <div className="rounded-xl border border-sign-seam bg-sign-panel p-2.5">
+                <div className="text-[10px] font-medium text-sign-dim">ATK / DMG</div>
+                <div className="mt-0.5 font-mono text-sm font-bold text-sign-white">
                   {weaponCraft.baseDamage}
                 </div>
                 {weaponCraft.bonusDamage > 0 && (
-                  <div className="font-mono text-[10px] font-semibold text-[#3ee6c5]">
+                  <div className="font-mono text-[10px] font-semibold text-sleek-primary">
                     +{weaponCraft.bonusDamage}↑
                   </div>
                 )}
               </div>
-              <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2.5">
-                <div className="text-[10px] text-slate-400">Fire Rate</div>
-                <div className="mt-0.5 font-mono text-sm font-bold text-white">
+              <div className="rounded-xl border border-sign-seam bg-sign-panel p-2.5">
+                <div className="text-[10px] font-medium text-sign-dim">Fire Rate</div>
+                <div className="mt-0.5 font-mono text-sm font-bold text-sign-white">
                   {selectedWeapon.fireRateRpm}
                 </div>
-                <div className="text-[10px] text-slate-500">RPM</div>
+                <div className="text-[10px] text-sign-dim">RPM</div>
               </div>
-              <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2.5">
-                <div className="text-[10px] text-slate-400">Mag Cap</div>
-                <div className="mt-0.5 font-mono text-sm font-bold text-white">
+              <div className="rounded-xl border border-sign-seam bg-sign-panel p-2.5">
+                <div className="text-[10px] font-medium text-sign-dim">Mag Cap</div>
+                <div className="mt-0.5 font-mono text-sm font-bold text-sign-white">
                   {selectedWeapon.magSize}
                 </div>
               </div>
-              <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2">
-                <div className="text-[10px] text-slate-400">Crit Rate</div>
-                <div className="mt-0.5 font-mono text-xs font-bold text-white">
+              <div className="rounded-xl border border-sign-seam bg-sign-panel p-2">
+                <div className="text-[10px] font-medium text-sign-dim">Crit Rate</div>
+                <div className="mt-0.5 font-mono text-xs font-bold text-sign-white">
                   {Math.round(selectedWeapon.critRate * 100)}%
                 </div>
               </div>
-              <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2">
-                <div className="text-[10px] text-slate-400">Weakspot</div>
-                <div className="mt-0.5 font-mono text-xs font-bold text-white">
+              <div className="rounded-xl border border-sign-seam bg-sign-panel p-2">
+                <div className="text-[10px] font-medium text-sign-dim">Weakspot</div>
+                <div className="mt-0.5 font-mono text-xs font-bold text-sign-white">
                   +{Math.round(selectedWeapon.weakspotDamage * 100)}%
                 </div>
               </div>
-              <div className="rounded-lg border border-white/[0.07] bg-[#0f1417]/80 p-2">
-                <div className="text-[10px] text-slate-400">Keyword</div>
-                <div className="mt-0.5 truncate text-[11px] font-semibold text-[#3ee6c5]">
+              <div className="rounded-xl border border-sign-seam bg-sign-panel p-2">
+                <div className="text-[10px] font-medium text-sign-dim">Keyword</div>
+                <div className="mt-0.5 truncate text-[11px] font-semibold text-sleek-primary">
                   {selectedWeapon.archetype}
                 </div>
               </div>

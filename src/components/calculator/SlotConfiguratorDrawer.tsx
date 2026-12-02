@@ -211,7 +211,7 @@ export function SlotConfiguratorDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/70"
+      className="fixed inset-0 z-[1450] flex justify-end bg-black/70"
       onClick={onClose}
       role="dialog"
       aria-label={SLOT_LABELS[slotId]}

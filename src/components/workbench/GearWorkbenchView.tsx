@@ -330,7 +330,7 @@ export function GearWorkbenchView({
           <div className="grid gap-3.5 lg:grid-cols-[56px_minmax(0,1fr)_360px]">
             {/* 1. Left Vertical Slot Rail */}
             <aside
-              className="flex flex-row gap-1.5 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#141a1e] p-1.5 lg:flex-col lg:overflow-visible"
+              className="flex flex-row gap-1.5 overflow-x-auto rounded-2xl border border-sign-seam bg-sign-panel p-1.5 lg:flex-col lg:overflow-visible"
               aria-label="Equipment slot rail"
             >
               {activeTab === 'armor'
@@ -350,14 +350,14 @@ export function GearWorkbenchView({
                         }}
                         title={slot.label}
                         aria-label={slot.label}
-                        className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition lg:w-full ${
+                        className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition lg:w-full ${
                           active
-                            ? 'border-[#3ee6c5]/50 bg-[#1db99b]/15 text-[#3ee6c5]'
-                            : 'border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-white'
+                            ? 'border-sleek-primary bg-sleek-primary-tint text-sleek-primary'
+                            : 'border-transparent text-sign-mute hover:bg-sign-raised hover:text-sign-white'
                         }`}
                       >
                         {active && (
-                          <span className="absolute bottom-1.5 left-0 top-1.5 hidden w-0.5 rounded-r bg-[#3ee6c5] shadow-[0_0_8px_#3ee6c5] lg:block" />
+                          <span className="absolute bottom-1.5 left-0 top-1.5 hidden w-0.5 rounded-r bg-sleek-primary lg:block" />
                         )}
                         <Icon className="h-4.5 w-4.5" />
                       </button>
@@ -374,14 +374,14 @@ export function GearWorkbenchView({
                         }}
                         title={slot.id}
                         aria-label={slot.id}
-                        className={`relative flex h-10 shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-[10px] font-bold tracking-wider transition lg:w-full lg:px-0 ${
+                        className={`relative flex h-10 shrink-0 items-center justify-center rounded-xl border px-2 font-mono text-[10px] font-bold tracking-wider transition lg:w-full lg:px-0 ${
                           active
-                            ? 'border-[#3ee6c5]/50 bg-[#1db99b]/15 text-[#3ee6c5]'
-                            : 'border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-white'
+                            ? 'border-sleek-primary bg-sleek-primary-tint text-sleek-primary'
+                            : 'border-transparent text-sign-mute hover:bg-sign-raised hover:text-sign-white'
                         }`}
                       >
                         {active && (
-                          <span className="absolute bottom-1.5 left-0 top-1.5 hidden w-0.5 rounded-r bg-[#3ee6c5] shadow-[0_0_8px_#3ee6c5] lg:block" />
+                          <span className="absolute bottom-1.5 left-0 top-1.5 hidden w-0.5 rounded-r bg-sleek-primary lg:block" />
                         )}
                         {slot.label}
                       </button>
@@ -390,15 +390,15 @@ export function GearWorkbenchView({
             </aside>
 
             {/* 2. Center Blueprint Grid */}
-            <section className="flex min-h-[520px] flex-col rounded-xl border border-white/[0.08] bg-[#141a1e]/85 p-3.5">
-              {/* Section Header with teal pipe & dashed horizontal rule */}
+            <section className="flex min-h-[520px] flex-col rounded-2xl border border-sign-seam bg-sign-panel p-3.5">
+              {/* Section Header */}
               <div className="mb-3 flex items-center gap-3">
-                <div className="flex items-center gap-2 text-sm font-bold tracking-wide text-white">
-                  <span className="h-4 w-1 rounded-full bg-[#3ee6c5]" />
+                <div className="flex items-center gap-2 font-display text-sm font-bold tracking-wide text-sign-white">
+                  <span className="h-4 w-1 rounded-full bg-sleek-primary" />
                   <span>{sectionHeader}</span>
                 </div>
-                <div className="flex-1 border-b border-dashed border-white/[0.12]" />
-                <span className="font-mono text-[11px] text-slate-400">
+                <div className="flex-1 border-b border-dashed border-sign-seam" />
+                <span className="font-mono text-[11px] text-sign-dim">
                   {activeTab === 'armor' ? filteredArmor.length : filteredWeapons.length} B.P.
                 </span>
               </div>
@@ -435,7 +435,7 @@ export function GearWorkbenchView({
                                 <div className="truncate text-xs font-semibold text-white drop-shadow">
                                   {armor.name}
                                 </div>
-                                <div className="truncate text-[10px] text-slate-300/80">
+                                <div className="truncate text-[10px] text-sign-mute/80">
                                   {armor.setName ?? 'Key Piece'}
                                 </div>
                               </div>
@@ -493,11 +493,11 @@ export function GearWorkbenchView({
               </div>
 
               {/* Bottom-Left Filter & Search Bar */}
-              <div className="mt-3 space-y-2 border-t border-white/[0.08] pt-3">
+              <div className="mt-3 space-y-2 border-t border-sign-seam pt-3">
                 {filterOpen && (
-                  <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#0f1417] p-2.5 text-[11px]">
+                  <div className="space-y-2 rounded-lg border border-sign-seam bg-sign-panel p-2.5 text-[11px]">
                     <div className="flex flex-wrap items-center gap-1">
-                      <span className="mr-1 text-[10px] text-slate-500">Rarity:</span>
+                      <span className="mr-1 text-[10px] text-sign-dim">Rarity:</span>
                       {RARITIES.map((r) => (
                         <button
                           key={r}
@@ -506,7 +506,7 @@ export function GearWorkbenchView({
                           className={`rounded px-2 py-0.5 transition ${
                             rarityFilter === r
                               ? 'bg-[#3ee6c5]/20 text-[#3ee6c5]'
-                              : 'bg-white/[0.04] text-slate-400 hover:text-white'
+                              : 'bg-white/[0.04] text-sign-mute hover:text-sign-white'
                           }`}
                         >
                           {r}
@@ -514,8 +514,8 @@ export function GearWorkbenchView({
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1 border-t border-white/[0.06] pt-2">
-                      <span className="mr-1 text-[10px] text-slate-500">
+                    <div className="flex flex-wrap items-center gap-1 border-t border-sign-seam pt-2">
+                      <span className="mr-1 text-[10px] text-sign-dim">
                         {activeTab === 'armor' ? 'Armor Set:' : 'Keyword:'}
                       </span>
                       {(activeTab === 'armor' ? armorSetNames.slice(0, 14) : WEAPON_KEYWORDS).map(
@@ -527,7 +527,7 @@ export function GearWorkbenchView({
                             className={`rounded px-2 py-0.5 transition ${
                               keywordOrSetFilter === tag
                                 ? 'bg-[#3ee6c5]/20 text-[#3ee6c5]'
-                                : 'bg-white/[0.04] text-slate-400 hover:text-white'
+                                : 'bg-white/[0.04] text-sign-mute hover:text-sign-white'
                             }`}
                           >
                             {tag}
@@ -546,7 +546,7 @@ export function GearWorkbenchView({
                       className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition ${
                         filterOpen || rarityFilter !== 'All' || keywordOrSetFilter !== 'All'
                           ? 'border-[#3ee6c5]/60 bg-[#3ee6c5]/15 text-[#3ee6c5]'
-                          : 'border-white/[0.08] bg-[#0f1417] text-slate-400 hover:text-white'
+                          : 'border-sign-seam bg-sign-panel text-sign-mute hover:text-sign-white'
                       }`}
                       title="Filter blueprints by Rarity / Set / Keyword"
                       aria-label="Filter blueprints"
@@ -555,19 +555,19 @@ export function GearWorkbenchView({
                     </button>
 
                     <div className="relative flex-1">
-                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sign-dim" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={`Search ${activeTab === 'armor' ? 'armor' : 'weapon'} blueprint...`}
-                        className="w-full rounded-lg border border-white/[0.08] bg-[#0f1417] py-1.5 pl-8 pr-7 text-xs text-white placeholder-slate-500 outline-none focus:border-[#3ee6c5]/60"
+                        className="w-full rounded-lg border border-sign-seam bg-sign-panel py-1.5 pl-8 pr-7 text-xs text-sign-white placeholder-slate-500 outline-none focus:border-[#3ee6c5]/60"
                       />
                       {searchQuery && (
                         <button
                           type="button"
                           onClick={() => setSearchQuery('')}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-sign-dim hover:text-sign-white"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -639,7 +639,7 @@ export function GearWorkbenchView({
       {/* Responsive Slide-up Inspector Drawer on Mobile Portrait (< lg) */}
       {mobileInspectorOpen && activeTab !== 'queue' && (
         <div
-          className="fixed inset-0 z-40 flex items-end bg-black/70 p-2 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-[1400] flex items-end bg-black/55 p-0 backdrop-blur-[2px] sm:p-3 lg:hidden"
           onClick={() => setMobileInspectorOpen(false)}
         >
           <div className="w-full" onClick={(e) => e.stopPropagation()}>
