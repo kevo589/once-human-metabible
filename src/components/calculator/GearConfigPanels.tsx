@@ -590,7 +590,7 @@ export function CradleAndFoodPanel({
                 });
               }}
               aria-label="Food Slot 1 selector"
-              className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-white outline-none"
+              className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-sign-white outline-none"
             >
               <option value="none">No Food Buff</option>
               {FOOD_BUFFS.map((f) => (
@@ -623,7 +623,7 @@ export function CradleAndFoodPanel({
                   onChange({ foodId2: nextId });
                 }}
                 aria-label="Food Slot 2 selector"
-                className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-white outline-none"
+                className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-sign-white outline-none"
               >
                 <option value="none">No Second Food</option>
                 {FOOD_BUFFS.map((f) => (
@@ -658,7 +658,7 @@ export function CradleAndFoodPanel({
                 });
               }}
               aria-label="Drink Slot 1 selector"
-              className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-white outline-none"
+              className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-sign-white outline-none"
             >
               <option value="none">No Drink Buff</option>
               {DRINK_BUFFS.map((d) => (
@@ -691,7 +691,7 @@ export function CradleAndFoodPanel({
                   onChange({ drinkId2: nextId });
                 }}
                 aria-label="Drink Slot 2 selector"
-                className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-white outline-none"
+                className="w-full rounded border border-white/[0.1] bg-sign-panel px-2 py-1.5 text-xs text-sign-white outline-none"
               >
                 <option value="none">No Second Drink</option>
                 {DRINK_BUFFS.map((d) => (

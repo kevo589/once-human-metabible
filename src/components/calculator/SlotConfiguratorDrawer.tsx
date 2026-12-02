@@ -247,7 +247,7 @@ export function SlotConfiguratorDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-sign-mute hover:bg-white/[0.06] hover:text-white"
+              className="rounded-lg p-1.5 text-sign-mute hover:bg-white/[0.06] hover:text-sign-white"
               aria-label="Close configurator"
             >
               <X className="h-4 w-4" />
@@ -271,7 +271,7 @@ export function SlotConfiguratorDrawer({
               className={`border-b-2 py-2.5 transition ${
                 section === t.id
                   ? 'border-line-dps bg-line-dps/10 text-line-dps'
-                  : 'border-transparent text-sign-mute hover:text-white'
+                  : 'border-transparent text-sign-mute hover:text-sign-white'
               }`}
             >
               {t.label}
@@ -410,7 +410,7 @@ export function SlotConfiguratorDrawer({
                       onChange={(e) =>
                         onUpdateWeapon({ ...weaponCfg, calibrationStyleId: e.target.value })
                       }
-                      className="w-full rounded-lg border border-white/[0.1] bg-sign-panel px-2.5 py-1.5 text-xs text-white outline-none"
+                      className="w-full rounded-lg border border-white/[0.1] bg-sign-panel px-2.5 py-1.5 text-xs text-sign-white outline-none"
                     >
                       {DPS_DATA.calibrationStyles.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -461,7 +461,7 @@ export function SlotConfiguratorDrawer({
                         <select
                           value={weaponCfg.ammoId}
                           onChange={(e) => onUpdateWeapon({ ...weaponCfg, ammoId: e.target.value })}
-                          className="w-full rounded-lg border border-white/[0.1] bg-sign-panel px-2.5 py-1.5 text-xs text-white outline-none"
+                          className="w-full rounded-lg border border-white/[0.1] bg-sign-panel px-2.5 py-1.5 text-xs text-sign-white outline-none"
                         >
                           {DPS_DATA.ammoTypes.map((a) => (
                             <option key={a.id} value={a.id}>
@@ -542,7 +542,7 @@ export function SlotConfiguratorDrawer({
                       value={hideSearch}
                       onChange={(e) => setHideSearch(e.target.value)}
                       placeholder="Filter wool/hide or perk..."
-                      className="w-full rounded-lg border border-sign-seam bg-sign-panel px-2.5 py-1.5 text-xs text-white placeholder-sign-dim outline-none focus:border-line-dps/60"
+                      className="w-full rounded-lg border border-sign-seam bg-sign-panel px-2.5 py-1.5 text-xs text-sign-white placeholder-sign-dim outline-none focus:border-line-dps/60"
                     />
 
                     <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
@@ -586,7 +586,7 @@ export function SlotConfiguratorDrawer({
                         onChange={(e) =>
                           onUpdateArmor({ ...armorCfg, geneFabricId: e.target.value })
                         }
-                        className="w-full rounded-lg border border-white/[0.1] bg-sign-panel px-2.5 py-1.5 text-xs text-white outline-none"
+                        className="w-full rounded-lg border border-white/[0.1] bg-sign-panel px-2.5 py-1.5 text-xs text-sign-white outline-none"
                       >
                         {GENE_FABRICS.map((gf) => (
                           <option key={gf.id} value={gf.id}>
@@ -611,7 +611,7 @@ export function SlotConfiguratorDrawer({
                   value={itemSearch}
                   onChange={(e) => setItemSearch(e.target.value)}
                   placeholder={`Search ${isWeapon ? 'weapons or keywords' : 'armor or sets'}...`}
-                  className="w-full rounded-lg border border-white/[0.1] bg-sign-raised py-2 pl-8 pr-3 text-xs text-white placeholder-sign-dim outline-none focus:border-line-dps"
+                  className="w-full rounded-lg border border-white/[0.1] bg-sign-raised py-2 pl-8 pr-3 text-xs text-sign-white placeholder-sign-dim outline-none focus:border-line-dps"
                 />
               </div>
 
@@ -771,7 +771,7 @@ export function SlotConfiguratorDrawer({
                             className={`rounded px-2 py-0.5 text-[12px] font-bold transition ${
                               modCoreLevel === lvl
                                 ? 'bg-line-dps text-black'
-                                : 'bg-white/[0.06] text-sign-mute hover:text-white'
+                                : 'bg-white/[0.06] text-sign-mute hover:text-sign-white'
                             }`}
                           >
                             {ROMAN_LEVELS[idx]}
@@ -802,7 +802,7 @@ export function SlotConfiguratorDrawer({
                     value={activeSubStatSetId}
                     onChange={(e) => patchSlotMod({ modSubStatSetId: e.target.value })}
                     aria-label="Sub-Stat Set"
-                    className="w-full rounded border border-white/[0.12] bg-sign-raised px-2 py-1.5 text-xs text-white outline-none focus:border-line-dps"
+                    className="w-full rounded border border-white/[0.12] bg-sign-raised px-2 py-1.5 text-xs text-sign-white outline-none focus:border-line-dps"
                   >
                     {availableSubStatSetIds.map((sid) => {
                       const def = MOD_SUBSTAT_SET_BY_ID.get(sid);
@@ -858,7 +858,7 @@ export function SlotConfiguratorDrawer({
                                   className={`h-5 w-5 rounded text-[12px] font-bold transition ${
                                     lv === stepLv
                                       ? 'bg-line-dps text-black'
-                                      : 'bg-white/[0.05] text-sign-mute hover:text-white'
+                                      : 'bg-white/[0.05] text-sign-mute hover:text-sign-white'
                                   }`}
                                   title={`Set sub-stat level ${stepLv}`}
                                 >
@@ -879,7 +879,7 @@ export function SlotConfiguratorDrawer({
                   value={modSearch}
                   onChange={(e) => setModSearch(e.target.value)}
                   placeholder={`Search ${modSlot} mods (e.g. Violent, Siphon, Crit)...`}
-                  className="w-full rounded-lg border border-sign-seam bg-sign-panel px-2.5 py-1.5 text-xs text-white placeholder-sign-dim outline-none focus:border-line-dps"
+                  className="w-full rounded-lg border border-sign-seam bg-sign-panel px-2.5 py-1.5 text-xs text-sign-white placeholder-sign-dim outline-none focus:border-line-dps"
                 />
 
                 <div className="max-h-60 space-y-1.5 overflow-y-auto pr-1">

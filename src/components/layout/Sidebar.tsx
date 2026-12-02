@@ -82,7 +82,7 @@ export function Sidebar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex h-[var(--band-h)] shrink-0 items-center justify-between gap-2 border-b border-sign-seam bg-sign-black/95 px-4 backdrop-blur-sm md:justify-start md:gap-5 md:px-6">
+      <header className="sticky top-0 z-[1300] flex h-[var(--band-h)] shrink-0 items-center justify-between gap-2 border-b border-sign-seam bg-sign-black/95 px-4 backdrop-blur-sm md:justify-start md:gap-5 md:px-6">
         {/* Desktop Brand (click -> Discover) */}
         <button
           type="button"
@@ -173,7 +173,7 @@ export function Sidebar({
       {/* Mobile Floating Minimalist Pill Dock (< md) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-4 left-0 right-0 z-40 mx-auto max-w-[364px] px-2 md:hidden"
+        className="fixed bottom-4 left-0 right-0 z-[1350] mx-auto max-w-[364px] px-2 md:hidden"
       >
         <div className="grid grid-cols-5 items-center gap-0.5 rounded-full border border-sign-seam bg-sign-black/95 px-2.5 py-1.5 shadow-[0_12px_32px_rgba(0,32,29,0.14)] backdrop-blur-md dark:shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
           {MOBILE_PRIMARY.map((tab) => {
@@ -235,7 +235,7 @@ export function Sidebar({
           role="dialog"
           aria-modal="true"
           aria-label="More MetaBible pages"
-          className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 z-[1400] flex items-end bg-black/50 backdrop-blur-[2px] md:hidden"
           onClick={() => setMoreOpen(false)}
         >
           <div

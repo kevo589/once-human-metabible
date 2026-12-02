@@ -48,7 +48,7 @@ const weaponOf = (id?: string) => WEAPONS.find((w) => w.id === id);
 const deviationOf = (id?: string) => DEVIATIONS.find((d) => d.id === id);
 
 const selectCls =
-  'h-10 rounded-md border-2 border-sign-seam bg-black px-2.5 text-[14px] text-sign-white outline-none focus:border-sign-white';
+  'h-10 rounded-xl border border-sign-seam bg-sign-black px-3 text-[13.5px] font-medium text-sign-white outline-none focus:border-sleek-primary';
 
 export function MetaBuildsView({ onLoadInCalculator }: MetaBuildsViewProps) {
   const [archetypeFilter, setArchetypeFilter] = useState<'All' | Archetype>('All');
@@ -184,7 +184,7 @@ export function MetaBuildsView({ onLoadInCalculator }: MetaBuildsViewProps) {
         })}
 
         {isSheet && (
-          <div aria-hidden className="fixed inset-0 z-40 bg-black/70 xl:hidden" onClick={() => setSheetOpen(false)} />
+          <div aria-hidden className="fixed inset-0 z-[1390] bg-black/55 backdrop-blur-[2px] xl:hidden" onClick={() => setSheetOpen(false)} />
         )}
         <BuildSign
           build={selected}
@@ -289,13 +289,13 @@ function BuildSign({
       role={asSheet ? 'dialog' : undefined}
       aria-modal={asSheet || undefined}
       className={`${
-        open ? 'sheet-up fixed inset-x-0 bottom-0 z-50 flex max-h-[80vh] rounded-t-md border-t-[3px] xl:inset-x-auto xl:bottom-auto' : 'hidden'
-      } flex-col overflow-hidden border-sign-white bg-black md:col-span-3 xl:sticky xl:top-[calc(var(--band-h)+24px)] xl:col-span-1 xl:flex xl:max-h-[calc(100vh-var(--band-h)-48px)] xl:self-start xl:rounded-md xl:border xl:border-sign-seam`}
+        open ? 'sheet-up fixed inset-x-0 bottom-0 z-[1400] flex max-h-[82vh] rounded-t-3xl border-t xl:inset-x-auto xl:bottom-auto' : 'hidden'
+      } flex-col overflow-hidden border-sign-seam bg-sign-black shadow-2xl md:col-span-3 xl:sticky xl:top-[calc(var(--band-h)+24px)] xl:col-span-1 xl:flex xl:max-h-[calc(100vh-var(--band-h)-48px)] xl:self-start xl:rounded-2xl xl:border xl:border-sign-seam xl:shadow-sm`}
     >
-      <div className="flex items-start gap-3 bg-sign-white px-4 py-3.5 text-black">
+      <div className="flex items-start gap-3 bg-sleek-primary px-4 py-3.5 text-sleek-on-primary">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[22px] font-extrabold leading-tight tracking-[-0.015em] [text-wrap:balance]">{build.name}</h2>
-          <p className="mt-1 text-[14px] font-medium text-[#3a3b38]">
+          <h2 className="font-display text-[20px] font-bold leading-tight tracking-[-0.015em] [text-wrap:balance]">{build.name}</h2>
+          <p className="mt-1 text-[13px] font-medium opacity-85">
             {build.tier} · {stageOf(build)} · {build.archetype} ·{' '}
             <span className="whitespace-nowrap">{dps.toLocaleString()} sustained DPS</span>
           </p>
@@ -305,7 +305,7 @@ function BuildSign({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-sm hover:bg-black/10 xl:hidden"
+          className="-mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/15 hover:bg-black/25 xl:hidden"
         >
           <X className="h-5 w-5" />
         </button>
@@ -315,7 +315,7 @@ function BuildSign({
         <button
           type="button"
           onClick={() => onLoadInCalculator(build)}
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border-2 border-sign-white text-[14px] font-semibold text-sign-white transition-colors hover:bg-sign-white hover:text-black"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-sleek-primary text-[14px] font-semibold text-sleek-on-primary transition hover:opacity-90"
         >
           Open in DPS calculator <ArrowUpRight className="h-4 w-4" />
         </button>

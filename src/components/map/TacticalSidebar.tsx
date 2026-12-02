@@ -215,7 +215,7 @@ export function TacticalSidebar({
         <button
           type="button"
           onClick={() => onToggleOpen(true)}
-          className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-md border-2 border-sign-white bg-black px-3 text-[14px] font-semibold text-sign-white shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-colors hover:bg-sign-white hover:text-black"
+          className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-sign-seam bg-sign-black/95 px-4 text-[13.5px] font-semibold text-sign-white shadow-md backdrop-blur-sm transition hover:border-sleek-primary"
           aria-label="Open map layers"
         >
           <ChevronRight className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function TacticalSidebar({
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-sign-dim hover:text-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-sign-dim hover:text-sign-white"
               aria-label="Clear search"
             >
               <X className="h-3.5 w-3.5" />
@@ -254,7 +254,7 @@ export function TacticalSidebar({
         <button
           type="button"
           onClick={() => onToggleOpen(false)}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-sign-seam bg-sign-black font-mono text-[13px] text-sign-mute transition hover:border-line-map/50 hover:text-white"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-sign-seam bg-sign-black font-mono text-[13px] text-sign-mute transition hover:border-line-map/50 hover:text-sign-white"
           title="Collapse sidebar"
           aria-label="Collapse sidebar"
         >
@@ -356,7 +356,7 @@ export function TacticalSidebar({
           <button
             type="button"
             onClick={() => onBulkFilterAction('none')}
-            className="rounded py-1 text-sign-mute transition hover:bg-sign-seam hover:text-white"
+            className="rounded py-1 text-sign-mute transition hover:bg-sign-seam hover:text-sign-white"
           >
             NONE
           </button>
@@ -494,7 +494,7 @@ export function TacticalSidebar({
               <button
                 type="button"
                 onClick={() => toggleAccordion('my_markers')}
-                className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[12px] font-semibold text-sign-white hover:text-white"
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[12px] font-semibold text-sign-white hover:text-sign-white"
               >
                 {expandedAccordions.has('my_markers') ? (
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-sign-dim" />
@@ -513,7 +513,7 @@ export function TacticalSidebar({
                   className={`rounded p-1 transition ${
                     flags.showGrid
                       ? 'bg-line-map/20 text-line-map'
-                      : 'text-sign-mute hover:bg-sign-seam hover:text-white'
+                      : 'text-sign-mute hover:bg-sign-seam hover:text-sign-white'
                   }`}
                   title="Toggle Coordinate Grid (#)"
                   aria-label="Toggle coordinate grid"
@@ -523,7 +523,7 @@ export function TacticalSidebar({
                 <button
                   type="button"
                   onClick={onOpenGlobalSettings}
-                  className="rounded p-1 text-sign-mute transition hover:bg-sign-seam hover:text-white"
+                  className="rounded p-1 text-sign-mute transition hover:bg-sign-seam hover:text-sign-white"
                   title="JSON Import / Export"
                   aria-label="JSON Import or Export"
                 >
@@ -593,7 +593,7 @@ export function TacticalSidebar({
               <button
                 type="button"
                 onClick={() => toggleAccordion('drawings')}
-                className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[12px] font-semibold text-sign-white hover:text-white"
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[12px] font-semibold text-sign-white hover:text-sign-white"
               >
                 {expandedAccordions.has('drawings') ? (
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-sign-dim" />
@@ -707,7 +707,7 @@ export function TacticalSidebar({
               <button
                 type="button"
                 onClick={() => toggleAccordion('resource_areas')}
-                className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[12px] font-semibold text-sign-white hover:text-white"
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[12px] font-semibold text-sign-white hover:text-sign-white"
               >
                 {expandedAccordions.has('resource_areas') ? (
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-sign-dim" />
