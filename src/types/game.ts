@@ -48,6 +48,7 @@ export type MetaBuild = z.infer<typeof MetaBuildSchema>;
 export type TimerEvent = z.infer<typeof TimerEventSchema>;
 
 export type NavTab =
+  | 'discover'
   | 'calculator'
   | 'meta'
   | 'workbench'

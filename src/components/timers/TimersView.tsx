@@ -91,10 +91,10 @@ export function TimersView({
           onClick={toggleAlerts}
           aria-pressed={alertsEnabled}
           className={cn(
-            'inline-flex h-9 shrink-0 items-center gap-2 self-start rounded-md border-2 px-3 text-[13px] font-semibold transition-colors sm:self-auto',
+            'inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full border px-4 text-[13px] font-semibold transition-colors sm:self-auto',
             alertsEnabled
-              ? 'border-sign-white bg-sign-white text-sign-black'
-              : 'border-sign-seam bg-sign-black text-sign-mute hover:border-sign-white hover:text-sign-white',
+              ? 'border-sleek-primary bg-sleek-primary text-sleek-on-primary'
+              : 'border-sign-seam bg-sign-black text-sign-mute hover:border-sleek-primary hover:text-sign-white',
           )}
         >
           <GameIcon id="nav-timers" size={18} />

@@ -301,14 +301,16 @@ export function DpsCalculatorView({
 
 
   const chip = (on: boolean) =>
-    `h-9 whitespace-nowrap rounded-md border-2 px-3 text-[13px] font-semibold transition-colors ${
-      on ? 'border-sign-white bg-sign-white text-black' : 'border-sign-seam text-sign-mute hover:border-sign-white hover:text-sign-white'
+    `h-9 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition-colors ${
+      on
+        ? 'border-sleek-primary bg-sleek-primary text-sleek-on-primary'
+        : 'border-sign-seam bg-sign-black text-sign-mute hover:border-sleek-primary hover:text-sign-white'
     }`;
 
   return (
     <div className="space-y-4 text-sign-white">
       {/* Phone: DPS stays in view while you edit gear further down */}
-      <div className="sticky top-[var(--band-h)] z-30 -mx-4 -mt-4 border-b border-sign-seam bg-black px-4 py-2.5 sm:-mx-6 sm:-mt-6 sm:px-6 lg:hidden">
+      <div className="sticky top-[var(--band-h)] z-30 -mx-4 -mt-4 border-b border-sign-seam bg-sign-black/95 px-4 py-2.5 backdrop-blur-sm sm:-mx-6 sm:-mt-6 sm:px-6 lg:hidden">
         <DpsReadout compact />
       </div>
 
@@ -319,13 +321,13 @@ export function DpsCalculatorView({
           value={loadout.name}
           onChange={(e) => patchLoadout({ name: e.target.value })}
           aria-label="Loadout name"
-          className="-ml-2.5 h-10 min-w-0 flex-1 basis-56 rounded-md border-2 border-transparent bg-transparent px-2 text-[22px] font-extrabold tracking-[-0.015em] text-sign-white outline-none hover:border-sign-seam focus:border-sign-white"
+          className="-ml-2.5 h-10 min-w-0 flex-1 basis-56 rounded-xl border border-transparent bg-transparent px-2 text-[22px] font-bold tracking-[-0.015em] text-sign-white outline-none hover:border-sign-seam focus:border-sleek-primary"
         />
         <select
           value={allPresets.some((p) => p.id === loadout.id) ? loadout.id : ''}
           onChange={(e) => e.target.value && handleSelectPresetId(e.target.value)}
           aria-label="Load a saved or starter loadout"
-          className="h-10 max-w-[260px] rounded-md border-2 border-sign-seam bg-black px-2.5 text-[14px] text-sign-white outline-none focus:border-sign-white"
+          className="h-10 max-w-[260px] rounded-xl border border-sign-seam bg-sign-black px-3 text-[13.5px] text-sign-white outline-none focus:border-sleek-primary"
         >
           {!allPresets.some((p) => p.id === loadout.id) && <option value="">Custom build</option>}
           {savedLoadouts.length > 0 && (
@@ -423,15 +425,15 @@ export function DpsCalculatorView({
         </section>
 
         <section aria-label="Character sheet" className="min-w-0">
-          {/* Desktop DPS Sign Header Card + Visual Damage Share Bar */}
-          <div className="hidden overflow-hidden rounded-md border-2 border-sign-seam bg-sign-black lg:block">
-            <div className="flex items-end justify-between gap-4 bg-sign-white px-5 py-4 text-sign-black">
+          {/* Desktop DPS Card + Visual Damage Share Bar */}
+          <div className="hidden overflow-hidden rounded-2xl border border-sign-seam bg-sign-black shadow-sm lg:block">
+            <div className="flex items-end justify-between gap-4 bg-sleek-primary px-5 py-4 text-sleek-on-primary">
               <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3a3b38]">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] opacity-80">
                     Sustained DPS
                   </div>
-                  <div className="font-mono text-[36px] font-extrabold leading-none tracking-[-0.02em]">
+                  <div className="font-mono text-[36px] font-bold leading-none tracking-[-0.02em]">
                     {dps.sustainedDps.toLocaleString()}
                   </div>
                   <div className="mt-1 text-[13px] font-semibold">
@@ -439,10 +441,10 @@ export function DpsCalculatorView({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3a3b38]">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] opacity-80">
                     Burst DPS
                   </div>
-                  <div className="font-mono text-[28px] font-extrabold leading-none tracking-[-0.02em]">
+                  <div className="font-mono text-[28px] font-bold leading-none tracking-[-0.02em]">
                     {dps.burstDps.toLocaleString()}
                   </div>
                   <div className="mt-1 text-[13px] font-semibold">
@@ -453,7 +455,7 @@ export function DpsCalculatorView({
               <button
                 type="button"
                 onClick={() => setMathOpen(true)}
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border-2 border-sign-black bg-sign-black px-4 text-[14px] font-semibold text-sign-white transition-colors hover:bg-[#18191a]"
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-sign-black px-4 text-[13.5px] font-semibold text-sign-white transition hover:opacity-90"
               >
                 <Calculator className="h-4 w-4" /> Math
               </button>

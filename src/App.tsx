@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { DpsCalculatorView } from './components/calculator/DpsCalculatorView';
+import { DiscoverView } from './components/discover/DiscoverView';
 import { Sidebar } from './components/layout/Sidebar';
 import type { PersonalTimer } from './components/timers/TimersView';
 import { META_BUILDS, TIMER_EVENTS } from './data/buildsAndTimers';
@@ -10,6 +10,10 @@ import { playMapAudioTone } from './utils/mapAudio';
 import { readMapUrlParams } from './utils/mapUrlState';
 import type { SearchEntry } from './utils/searchIndex';
 import { getTimerStatus } from './utils/timers';
+
+const DpsCalculatorView = lazy(() =>
+  import('./components/calculator/DpsCalculatorView').then((m) => ({ default: m.DpsCalculatorView })),
+);
 
 const MetaBuildsView = lazy(() =>
   import('./components/meta/MetaBuildsView').then((m) => ({ default: m.MetaBuildsView })),
@@ -43,9 +47,15 @@ function sendBrowserNotification(title: string, body: string) {
 }
 
 export function App() {
+  const [theme, setTheme] = useLocalStorage<'light' | 'dark'>('oh-theme-mode', 'light');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
   const [activeTab, setActiveTab] = useState<NavTab>(() => {
     const p = readMapUrlParams();
-    return p.pin || (typeof p.x === 'number' && typeof p.y === 'number') ? 'map' : 'calculator';
+    return p.pin || (typeof p.x === 'number' && typeof p.y === 'number') ? 'map' : 'discover';
   });
   const [encSubTab, setEncSubTab] = useState<EncyclopediaSubTab>('weapons');
   const [highlightedEncId, setHighlightedEncId] = useState<string | null>(null);
@@ -177,13 +187,15 @@ export function App() {
         onSelectTab={setActiveTab}
         onOpenSearch={() => setSearchOpen(true)}
         activeEventCount={activeEventCount}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
       />
 
       <main
         className={
           activeTab === 'map'
-            ? 'relative min-w-0 flex-1 overflow-hidden p-0 pb-[68px] md:pb-0'
-            : 'min-w-0 flex-1 p-4 pb-[88px] sm:p-6 sm:pb-[88px] md:pb-8 lg:p-8'
+            ? 'relative min-w-0 flex-1 overflow-hidden p-0 pb-[88px] md:pb-0'
+            : 'min-w-0 flex-1 p-4 pb-[112px] sm:p-6 sm:pb-[112px] md:pb-10 lg:p-8'
         }
       >
         <div
@@ -199,9 +211,17 @@ export function App() {
         >
           <Suspense
             fallback={
-              <div className="py-12 text-center text-[14px] text-sign-dim">Loading line…</div>
+              <div className="py-12 text-center text-[14px] text-sign-dim">Loading…</div>
             }
           >
+            {activeTab === 'discover' && (
+              <DiscoverView
+                onSelectTab={setActiveTab}
+                onLoadMetaBuild={handleLoadMetaBuild}
+                activeEventCount={activeEventCount}
+              />
+            )}
+
             {activeTab === 'calculator' && (
               <DpsCalculatorView
                 preset={preset}

@@ -156,17 +156,17 @@ export function CraftingInspectorPanel({
 
   return (
     <aside
-      className={`flex flex-col overflow-hidden rounded-md border-2 border-sign-seam bg-sign-black text-sign-white ${
-        isMobileSheet ? 'max-h-[84dvh] w-full border-t-[3px] border-t-sign-white' : 'h-full w-full'
+      className={`flex flex-col overflow-hidden rounded-2xl border border-sign-seam bg-sign-black text-sign-white shadow-sm ${
+        isMobileSheet ? 'max-h-[84dvh] w-full rounded-t-3xl' : 'h-full w-full'
       }`}
     >
-      {/* Unified Sign White Header Band */}
-      <div className="flex items-start justify-between gap-2 bg-sign-white px-4 py-3 text-sign-black">
+      {/* Unified Sleek Header Band */}
+      <div className="flex items-start justify-between gap-2 bg-sleek-primary px-4 py-3.5 text-sleek-on-primary">
         <div className="min-w-0">
-          <div className="truncate text-[18px] font-extrabold leading-tight tracking-[-0.015em]">
+          <div className="truncate font-display text-[18px] font-bold leading-tight tracking-[-0.015em]">
             {activeName}
           </div>
-          <div className="mt-0.5 truncate text-[12px] font-semibold text-[#3a3b38]">
+          <div className="mt-0.5 truncate text-[12px] font-medium opacity-85">
             Tier {ROMAN_TIERS[tier]} · {stars}★ · {activeSubtitle}
           </div>
         </div>
@@ -174,7 +174,7 @@ export function CraftingInspectorPanel({
           <button
             type="button"
             onClick={onCloseMobileSheet}
-            className="rounded-md border border-sign-black/25 p-1 text-sign-black hover:bg-black/10"
+            className="rounded-full bg-black/15 p-1.5 text-sleek-on-primary hover:bg-black/25"
             aria-label="Close workbench inspector"
           >
             <X className="h-4 w-4" />

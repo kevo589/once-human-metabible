@@ -61,15 +61,15 @@ export function GlobalSearchModal({ isOpen, onClose, onNavigate }: GlobalSearchM
       role="dialog"
       aria-modal="true"
       aria-label="Search MetaBible"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-sign-black/80 p-3 pt-14 sm:p-4 sm:pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-3 pt-14 backdrop-blur-[2px] sm:p-4 sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-md border-2 border-sign-white bg-sign-black"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-sign-seam bg-sign-black shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        <div className="flex items-center gap-3 border-b-[3px] border-sign-white px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-sign-seam px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-sign-white" />
           <input
             ref={inputRef}
