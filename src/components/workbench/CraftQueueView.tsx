@@ -46,10 +46,10 @@ export function CraftQueueView({
 
   if (queue.length === 0) {
     return (
-      <div className="flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.1] bg-[#141a1e]/70 p-8 text-center">
+      <div className="flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-dashed border-sign-seam bg-sign-black p-8 text-center">
         <PackageCheck className="h-10 w-10 text-[#3ee6c5]/70" />
         <h3 className="mt-3 text-base font-semibold text-white">Your Craft Queue is Empty</h3>
-        <p className="mt-1 max-w-md text-xs text-slate-400">
+        <p className="mt-1 max-w-md text-xs text-sign-mute">
           Select Weapons or Armor blueprints, configure Tier I–V, Blueprint Stars, and custom
           Wools/Hides, then click <strong className="text-[#3ee6c5]">Add to Craft Queue</strong> to
           compute your shopping list.
@@ -69,7 +69,7 @@ export function CraftQueueView({
     <div className="grid gap-4 lg:grid-cols-5">
       {/* Queued Blueprints List */}
       <div className="space-y-3 lg:col-span-2">
-        <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
+        <div className="flex items-center justify-between border-b border-sign-seam pb-2">
           <div className="flex items-center gap-2">
             <span className="h-3.5 w-1 rounded-full bg-[#3ee6c5]" />
             <h2 className="text-sm font-semibold text-white">Queued Blueprints ({queue.length})</h2>
@@ -87,12 +87,12 @@ export function CraftQueueView({
           {queue.map((item) => (
             <div
               key={item.queueId}
-              className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#141a1e] p-3"
+              className="flex items-center gap-3 rounded-xl border border-sign-seam bg-sign-black p-3"
             >
               <img
                 src={item.imageUrl}
                 alt={item.name}
-                className="h-12 w-12 shrink-0 rounded-lg border border-white/[0.08] bg-[#0f1417] object-contain p-1"
+                className="h-12 w-12 shrink-0 rounded-lg border border-sign-seam bg-sign-panel object-contain p-1"
               />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ export function CraftQueueView({
                     TIER {ROMAN_TIERS[item.tier]}
                   </span>
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-sign-mute">
                   <StarRatingDisplay stars={item.stars} size="xs" />
                   <span>· {item.slotOrCategory}</span>
                   {item.hideName && <span className="text-emerald-300">· {item.hideName}</span>}
@@ -109,7 +109,7 @@ export function CraftQueueView({
                     <span className="text-amber-300">· {item.geneFabricName}</span>
                   )}
                 </div>
-                <div className="mt-1 font-mono text-[10px] text-slate-500">
+                <div className="mt-1 font-mono text-[10px] text-sign-dim">
                   {item.workbench} · {item.elCost.toLocaleString()} EL
                 </div>
               </div>
@@ -118,7 +118,7 @@ export function CraftQueueView({
                 <button
                   type="button"
                   onClick={() => onDuplicateItem(item)}
-                  className="rounded border border-white/[0.08] bg-[#0f1417] p-1.5 text-slate-300 hover:border-[#3ee6c5]/50 hover:text-[#3ee6c5]"
+                  className="rounded border border-sign-seam bg-sign-panel p-1.5 text-sign-mute hover:border-[#3ee6c5]/50 hover:text-[#3ee6c5]"
                   title="Duplicate item (+1)"
                   aria-label={`Duplicate ${item.name}`}
                 >
@@ -127,7 +127,7 @@ export function CraftQueueView({
                 <button
                   type="button"
                   onClick={() => onRemoveItem(item.queueId)}
-                  className="rounded border border-white/[0.08] bg-[#0f1417] p-1.5 text-slate-400 hover:border-rose-500/40 hover:text-rose-400"
+                  className="rounded border border-sign-seam bg-sign-panel p-1.5 text-sign-mute hover:border-rose-500/40 hover:text-rose-400"
                   title="Remove from queue"
                   aria-label={`Remove ${item.name}`}
                 >
@@ -141,7 +141,7 @@ export function CraftQueueView({
 
       {/* Grand Total Material Aggregator */}
       <div className="space-y-4 lg:col-span-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sign-seam pb-2">
           <div className="flex items-center gap-2">
             <span className="h-3.5 w-1 rounded-full bg-[#3ee6c5]" />
             <h2 className="text-sm font-semibold text-white">Grand Total Shopping List</h2>
@@ -159,7 +159,7 @@ export function CraftQueueView({
             return (
               <div
                 key={bucket.id}
-                className="rounded-xl border border-white/[0.08] bg-[#141a1e] p-3.5"
+                className="rounded-xl border border-sign-seam bg-sign-black p-3.5"
               >
                 <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#3ee6c5]">
                   {bucket.title}
@@ -177,13 +177,13 @@ export function CraftQueueView({
                         className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2 transition ${
                           checked
                             ? 'border-emerald-500/30 bg-emerald-950/15 opacity-60'
-                            : 'border-white/[0.07] bg-[#0f1417]/80'
+                            : 'border-sign-seam bg-sign-panel'
                         }`}
                       >
                         <button
                           type="button"
                           onClick={() => onToggleGathered(mat.name)}
-                          className="text-slate-400 hover:text-[#3ee6c5]"
+                          className="text-sign-mute hover:text-[#3ee6c5]"
                           aria-label={`Mark ${mat.name} gathered`}
                         >
                           {checked ? (
@@ -199,7 +199,7 @@ export function CraftQueueView({
                           <div className="truncate text-xs font-medium text-white">{mat.name}</div>
                           {inventoryMode && (
                             <div className="mt-0.5 flex items-center gap-1.5 text-[10px]">
-                              <span className="text-slate-400">Owned:</span>
+                              <span className="text-sign-mute">Owned:</span>
                               <input
                                 type="number"
                                 min={0}
@@ -207,7 +207,7 @@ export function CraftQueueView({
                                 onChange={(e) =>
                                   onUpdateOwned(mat.name, Math.max(0, Number(e.target.value) || 0))
                                 }
-                                className="w-14 rounded border border-white/[0.1] bg-[#141a1e] px-1.5 py-0.5 font-mono text-[10px] text-white outline-none focus:border-[#3ee6c5]"
+                                className="w-14 rounded border border-sign-seam bg-sign-black px-1.5 py-0.5 font-mono text-[10px] text-sign-white outline-none focus:border-[#3ee6c5]"
                               />
                             </div>
                           )}

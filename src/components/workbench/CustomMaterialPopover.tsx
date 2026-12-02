@@ -80,12 +80,12 @@ export function CustomMaterialPopover({
 
   return (
     <div
-      className="fixed inset-x-3 bottom-3 z-50 flex max-h-[82dvh] flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#141a1e]/98 text-slate-100 shadow-2xl backdrop-blur-md lg:inset-x-auto lg:bottom-auto lg:right-[388px] lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:w-[370px]"
+      className="fixed inset-x-3 bottom-3 z-[1450] flex max-h-[82dvh] flex-col overflow-hidden rounded-xl border border-sign-seam bg-sign-black text-slate-100 shadow-2xl backdrop-blur-md lg:inset-x-auto lg:bottom-auto lg:right-[388px] lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:w-[370px]"
       role="dialog"
       aria-label="Custom Material List"
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0f1417]/90 px-4 py-3">
+      <div className="flex items-center justify-between border-b border-sign-seam bg-sign-panel px-4 py-3">
         <div>
           <h3 className="text-sm font-semibold tracking-wide text-white">Custom Material List</h3>
           <p className="text-[11px] text-[#3ee6c5]">
@@ -95,7 +95,7 @@ export function CustomMaterialPopover({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1 text-slate-400 transition hover:bg-white/5 hover:text-white"
+          className="rounded-lg p-1 text-sign-mute transition hover:bg-white/5 hover:text-sign-white"
           aria-label="Close material list"
         >
           <X className="h-4 w-4" />
@@ -103,7 +103,7 @@ export function CustomMaterialPopover({
       </div>
 
       {/* Search & Funnel Filter Bar */}
-      <div className="space-y-2 border-b border-white/[0.08] bg-[#0f1417]/60 px-3 py-2.5">
+      <div className="space-y-2 border-b border-sign-seam bg-sign-panel px-3 py-2.5">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -111,7 +111,7 @@ export function CustomMaterialPopover({
             className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition ${
               filterOpen || rarityFilter !== 'All' || tagFilter !== 'All'
                 ? 'border-[#3ee6c5]/60 bg-[#3ee6c5]/15 text-[#3ee6c5]'
-                : 'border-white/[0.08] bg-[#141a1e] text-slate-400 hover:text-white'
+                : 'border-sign-seam bg-sign-black text-sign-mute hover:text-sign-white'
             }`}
             title="Filter by rarity or stat tag"
             aria-label="Toggle material filters"
@@ -120,19 +120,19 @@ export function CustomMaterialPopover({
           </button>
 
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sign-dim" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search hide, wool, fur or perk..."
-              className="w-full rounded-lg border border-white/[0.08] bg-[#0f1417] py-1.5 pl-8 pr-7 text-xs text-white placeholder-slate-500 outline-none focus:border-[#3ee6c5]/60"
+              className="w-full rounded-lg border border-sign-seam bg-sign-panel py-1.5 pl-8 pr-7 text-xs text-sign-white placeholder-slate-500 outline-none focus:border-[#3ee6c5]/60"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-sign-dim hover:text-sign-white"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -141,7 +141,7 @@ export function CustomMaterialPopover({
         </div>
 
         {filterOpen && (
-          <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#0f1417] p-2.5 text-[11px]">
+          <div className="space-y-2 rounded-lg border border-sign-seam bg-sign-panel p-2.5 text-[11px]">
             <div className="flex flex-wrap gap-1">
               {RARITY_OPTIONS.map((r) => (
                 <button
@@ -151,14 +151,14 @@ export function CustomMaterialPopover({
                   className={`rounded px-2 py-0.5 capitalize transition ${
                     rarityFilter === r
                       ? 'bg-[#3ee6c5]/20 text-[#3ee6c5]'
-                      : 'bg-white/[0.04] text-slate-400 hover:text-white'
+                      : 'bg-white/[0.04] text-sign-mute hover:text-sign-white'
                   }`}
                 >
                   {r === 'fine' ? 'Fine (Blue)' : r}
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-1 border-t border-white/[0.06] pt-2">
+            <div className="flex flex-wrap gap-1 border-t border-sign-seam pt-2">
               {STAT_TAGS.map((tag) => (
                 <button
                   key={tag}
@@ -167,7 +167,7 @@ export function CustomMaterialPopover({
                   className={`rounded px-2 py-0.5 transition ${
                     tagFilter === tag
                       ? 'bg-[#3ee6c5]/20 text-[#3ee6c5]'
-                      : 'bg-white/[0.04] text-slate-400 hover:text-white'
+                      : 'bg-white/[0.04] text-sign-mute hover:text-sign-white'
                   }`}
                 >
                   {tag}
@@ -199,7 +199,7 @@ export function CustomMaterialPopover({
               className={`flex w-full items-center gap-3 rounded-xl border p-2 text-left transition ${
                 active
                   ? 'border-[#3ee6c5] bg-[#1db99b]/15 shadow-[0_0_16px_rgba(62,230,197,0.14)]'
-                  : 'border-white/[0.06] bg-[#0f1417]/75 hover:border-white/20 hover:bg-white/[0.04]'
+                  : 'border-sign-seam bg-sign-panel hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
               <div
@@ -218,7 +218,7 @@ export function CustomMaterialPopover({
                   <span className="truncate text-xs font-semibold text-white">{mat.name}</span>
                   {active && <Check className="h-3.5 w-3.5 shrink-0 text-[#3ee6c5]" />}
                 </div>
-                <div className="mt-0.5 text-[11px] leading-snug text-slate-300">
+                <div className="mt-0.5 text-[11px] leading-snug text-sign-mute">
                   {mat.effects[slotKey]}
                 </div>
               </div>
@@ -227,14 +227,14 @@ export function CustomMaterialPopover({
         })}
 
         {filtered.length === 0 && (
-          <div className="py-8 text-center text-xs text-slate-500">
+          <div className="py-8 text-center text-xs text-sign-dim">
             No matching hides or wools found.
           </div>
         )}
       </div>
 
       {/* Confirm Footer */}
-      <div className="border-t border-white/[0.08] bg-[#0f1417]/95 p-3">
+      <div className="border-t border-sign-seam bg-sign-panel p-3">
         <button
           type="button"
           onClick={() => {
@@ -267,22 +267,22 @@ export function GeneFabricPopover({
 
   return (
     <div
-      className="fixed inset-x-3 bottom-3 z-50 flex max-h-[75dvh] flex-col overflow-hidden rounded-xl border border-amber-400/35 bg-[#141a1e]/98 text-slate-100 shadow-2xl backdrop-blur-md lg:inset-x-auto lg:bottom-auto lg:right-[388px] lg:top-28 lg:w-[350px]"
+      className="fixed inset-x-3 bottom-3 z-[1450] flex max-h-[75dvh] flex-col overflow-hidden rounded-xl border border-amber-400/35 bg-sign-black text-slate-100 shadow-2xl backdrop-blur-md lg:inset-x-auto lg:bottom-auto lg:right-[388px] lg:top-28 lg:w-[350px]"
       role="dialog"
       aria-label="Tier V Gene Fabric Picker"
     >
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0f1417]/90 px-4 py-3">
+      <div className="flex items-center justify-between border-b border-sign-seam bg-sign-panel px-4 py-3">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-amber-300" />
           <div>
             <h3 className="text-sm font-semibold text-white">Tier V Gene Fabric</h3>
-            <p className="text-[10px] text-slate-400">Optional Tier V Blueprint Enhancement (×1)</p>
+            <p className="text-[10px] text-sign-mute">Optional Tier V Blueprint Enhancement (×1)</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1 text-slate-400 hover:bg-white/5 hover:text-white"
+          className="rounded-lg p-1 text-sign-mute hover:bg-white/5 hover:text-sign-white"
         >
           <X className="h-4 w-4" />
         </button>
@@ -299,7 +299,7 @@ export function GeneFabricPopover({
               className={`w-full rounded-xl border p-2.5 text-left transition ${
                 active
                   ? 'border-[#3ee6c5] bg-[#1db99b]/15'
-                  : 'border-white/[0.08] bg-[#0f1417]/80 hover:border-white/20'
+                  : 'border-sign-seam bg-sign-panel hover:border-white/20'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -324,7 +324,7 @@ export function GeneFabricPopover({
         })}
       </div>
 
-      <div className="border-t border-white/[0.08] bg-[#0f1417]/95 p-3">
+      <div className="border-t border-sign-seam bg-sign-panel p-3">
         <button
           type="button"
           onClick={() => {
