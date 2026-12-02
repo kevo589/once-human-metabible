@@ -1,14 +1,27 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MetaBible — Once Human Companion</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-JQZmqfbM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dr1A1rJH.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        if (localStorage.getItem('oh-theme-mode') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-wPuTKs8O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CHwZRFKx.css">
   </head>
-  <body class="bg-obsidian-950 text-slate-100 antialiased selection:bg-stardust-500/30 selection:text-stardust-400">
+  <body class="bg-sign-ground text-sign-white font-sans antialiased">
     <div id="root"></div>
   </body>
 </html>
