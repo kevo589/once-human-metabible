@@ -61,15 +61,15 @@ export function CraftingInspectorPanel({
 
   if (mode === 'armor' && !selectedArmor) {
     return (
-      <div className="flex h-full items-center justify-center rounded-xl border border-white/[0.08] bg-[#141a1e] p-6 text-xs text-slate-400">
-        Select an armor blueprint to configure Tier & Materials.
+      <div className="flex h-full items-center justify-center rounded-md border-2 border-sign-seam bg-sign-panel p-6 text-[13px] text-sign-mute">
+        Select an armor blueprint to configure Tier &amp; Materials.
       </div>
     );
   }
   if (mode === 'weapon' && !selectedWeapon) {
     return (
-      <div className="flex h-full items-center justify-center rounded-xl border border-white/[0.08] bg-[#141a1e] p-6 text-xs text-slate-400">
-        Select a weapon blueprint to configure Tier & Materials.
+      <div className="flex h-full items-center justify-center rounded-md border-2 border-sign-seam bg-sign-panel p-6 text-[13px] text-sign-mute">
+        Select a weapon blueprint to configure Tier &amp; Materials.
       </div>
     );
   }
@@ -152,45 +152,52 @@ export function CraftingInspectorPanel({
     }
   };
 
+  const readyCount = materials.filter((m) => (inventoryOwned[m.name] ?? 0) >= m.qty).length;
+
   return (
     <aside
-      className={`flex flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#141a1e]/96 text-slate-100 shadow-2xl backdrop-blur-md ${
-        isMobileSheet ? 'max-h-[84dvh] w-full' : 'h-full w-full'
+      className={`flex flex-col overflow-hidden rounded-md border-2 border-sign-seam bg-sign-black text-sign-white ${
+        isMobileSheet ? 'max-h-[84dvh] w-full border-t-[3px] border-t-sign-white' : 'h-full w-full'
       }`}
     >
-      {/* Mobile Sheet Close Bar */}
-      {isMobileSheet && onCloseMobileSheet && (
-        <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0f1417] px-4 py-2.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#3ee6c5]">
-            Workbench Inspector
-          </span>
+      {/* Unified Sign White Header Band */}
+      <div className="flex items-start justify-between gap-2 bg-sign-white px-4 py-3 text-sign-black">
+        <div className="min-w-0">
+          <div className="truncate text-[18px] font-extrabold leading-tight tracking-[-0.015em]">
+            {activeName}
+          </div>
+          <div className="mt-0.5 truncate text-[12px] font-semibold text-[#3a3b38]">
+            Tier {ROMAN_TIERS[tier]} · {stars}★ · {activeSubtitle}
+          </div>
+        </div>
+        {isMobileSheet && onCloseMobileSheet && (
           <button
             type="button"
             onClick={onCloseMobileSheet}
-            className="rounded p-1 text-slate-400 hover:text-white"
+            className="rounded-md border border-sign-black/25 p-1 text-sign-black hover:bg-black/10"
             aria-label="Close workbench inspector"
           >
             <X className="h-4 w-4" />
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* 1. Tier Selector Dropdown */}
-      <div className="border-b border-white/[0.08] bg-[#0f1417]/85 p-3">
+      <div className="border-b border-sign-seam bg-sign-panel p-3">
         <div className="relative">
           <select
             value={tier}
             onChange={(e) => onChangeTier(Number(e.target.value) as CraftTier)}
             aria-label="Select crafting tier"
-            className="w-full appearance-none rounded-lg border border-[#3ee6c5]/55 bg-[#112424] px-3.5 py-2 pr-9 text-xs font-bold tracking-[0.14em] text-[#3ee6c5] shadow-[0_0_14px_rgba(62,230,197,0.14)] outline-none transition hover:border-[#3ee6c5]"
+            className="w-full appearance-none rounded-md border-2 border-line-workbench bg-sign-black px-3.5 py-2 pr-9 text-xs font-bold tracking-[0.14em] text-sign-white outline-none transition hover:border-sign-white"
           >
             {TIERS.map((t) => (
-              <option key={t} value={t} className="bg-[#141a1e] text-slate-100">
+              <option key={t} value={t} className="bg-sign-black text-sign-white">
                 TIER {ROMAN_TIERS[t]}
               </option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3ee6c5]" />
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-line-workbench" />
         </div>
       </div>
 
@@ -364,28 +371,63 @@ export function CraftingInspectorPanel({
         </div>
 
         {/* 4. Workbench Requirement Line */}
-        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#0f1417]/80 px-3 py-2 text-[11px]">
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <Hammer className="h-3.5 w-3.5 text-[#3ee6c5]" />
+        <div className="flex items-center justify-between rounded-md border border-sign-seam bg-sign-panel px-3 py-2 text-[12px]">
+          <span className="flex items-center gap-1.5 text-sign-mute">
+            <Hammer className="h-3.5 w-3.5 text-line-workbench" />
             Required Bench
           </span>
-          <span className="font-semibold text-white">{workbench}</span>
+          <span className="font-semibold text-sign-white">{workbench}</span>
         </div>
+
+        {/* Visual Craft Readiness Meter (when Inventory Mode is ON) */}
+        {inventoryMode && materials.length > 0 && (
+          <div className="space-y-2 rounded-md border border-sign-seam bg-sign-panel p-3">
+            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em]">
+              <span className="text-sign-mute">Craft Readiness</span>
+              <span className={readyCount === materials.length ? 'text-line-map' : 'text-line-workbench'}>
+                {readyCount} of {materials.length} Ready
+              </span>
+            </div>
+            <div className="space-y-1.5">
+              {materials.map((mat) => {
+                const owned = inventoryOwned[mat.name] ?? 0;
+                const pct = Math.min(100, Math.round((owned / Math.max(1, mat.qty)) * 100));
+                const ok = owned >= mat.qty;
+                return (
+                  <div key={`ready-${mat.name}-${mat.kind ?? 'base'}`} className="space-y-0.5">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="truncate font-medium text-sign-white">{mat.name}</span>
+                      <span className={`font-mono font-bold ${ok ? 'text-line-map' : 'text-line-workbench'}`}>
+                        {owned}/{mat.qty} {ok ? '✓' : ''}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-sm bg-sign-raised">
+                      <div
+                        className={`h-full rounded-sm ${ok ? 'bg-line-map' : 'bg-line-workbench'}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* 5. Crafting Materials Square Tiles (64x64) */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
-              <span className="h-3 w-0.5 bg-[#3ee6c5]" />
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-sign-mute">
+              <span className="h-3 w-0.5 bg-line-workbench" />
               <span>Crafting Materials</span>
             </div>
             {armorCraft?.supportsGeneFabric && (
               <button
                 type="button"
                 onClick={onOpenGeneFabricPicker}
-                className="inline-flex items-center gap-1 rounded border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-200 hover:bg-amber-500/20"
+                className="inline-flex items-center gap-1 rounded-md border border-line-workbench bg-sign-panel px-2 py-0.5 text-[10px] font-semibold text-sign-white hover:bg-sign-raised"
               >
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-3 w-3 text-line-workbench" />
                 {armorCraft.selectedGeneFabric.id === 'none'
                   ? '+ Gene Fabric'
                   : '⇄ Gene Fabric'}
@@ -477,11 +519,11 @@ export function CraftingInspectorPanel({
       </div>
 
       {/* 6. Price & Action Footer */}
-      <div className="space-y-2.5 border-t border-white/[0.08] bg-[#0f1417]/95 p-3.5">
+      <div className="space-y-2.5 border-t border-sign-seam bg-sign-panel p-3.5">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-400">Price</span>
-          <div className="flex items-center gap-1.5 font-mono text-sm font-bold text-amber-300">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-amber-400/50 bg-amber-500/20 text-[9px]">
+          <span className="text-sign-mute">Price</span>
+          <div className="flex items-center gap-1.5 font-mono text-sm font-bold text-line-workbench">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-line-workbench text-[9px]">
               EL
             </span>
             <span>{elCost.toLocaleString()}</span>
@@ -492,9 +534,9 @@ export function CraftingInspectorPanel({
           <button
             type="button"
             onClick={handleSaveBuild}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#141a1e] text-slate-200 transition hover:border-[#3ee6c5]/60 hover:text-[#3ee6c5]"
-            title="Save to Build & copy summary"
-            aria-label="Save to Build"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 border-sign-seam bg-sign-black text-sign-mute transition-colors hover:border-sign-white hover:text-sign-white"
+            title="Copy craft summary"
+            aria-label="Copy craft summary"
           >
             <ClipboardCheck className="h-4 w-4" />
           </button>
@@ -503,7 +545,7 @@ export function CraftingInspectorPanel({
             <button
               type="button"
               onClick={() => onSimulateWeapon(selectedWeapon)}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#141a1e] px-2.5 text-[11px] font-medium text-slate-200 transition hover:border-[#3ee6c5]/60 hover:text-[#3ee6c5]"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-md border-2 border-sign-seam bg-sign-black px-2.5 text-[12px] font-semibold text-sign-mute transition-colors hover:border-sign-white hover:text-sign-white"
               title="Open in DPS Calculator"
             >
               <Crosshair className="h-3.5 w-3.5" />
@@ -514,9 +556,9 @@ export function CraftingInspectorPanel({
           <button
             type="button"
             onClick={handleQueue}
-            className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#3ee6c5] px-3 text-xs font-bold uppercase tracking-wider text-[#091214] shadow-[0_0_20px_rgba(62,230,197,0.28)] transition hover:bg-[#5df0d2]"
+            className="flex h-10 flex-1 items-center justify-center rounded-md border-2 border-sign-white bg-sign-black px-3 text-[13px] font-bold uppercase tracking-[0.06em] text-sign-white transition-colors hover:bg-sign-white hover:text-sign-black"
           >
-            Add to Craft Queue
+            + Add to Craft Queue
           </button>
         </div>
       </div>

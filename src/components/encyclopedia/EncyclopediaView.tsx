@@ -150,10 +150,12 @@ export function EncyclopediaView({
   return (
     <div className="space-y-4">
       {/* Header + Toolbar */}
-      <div className="flex flex-col justify-between gap-3 border-b border-obsidian-800 pb-4 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-3 border-b-[3px] border-sign-white pb-4 lg:flex-row lg:items-end">
         <div>
-          <h1 className="text-xl font-semibold text-white">Encyclopedia</h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.015em] text-sign-white md:text-[34px]">
+            Encyclopedia
+          </h1>
+          <p className="mt-1 text-[14px] text-sign-mute">
             Gear Workbench crafting, mods, deviations, chef buffs, and encounters.
           </p>
         </div>
@@ -164,10 +166,10 @@ export function EncyclopediaView({
               <select
                 value={rarityFilter}
                 onChange={(e) => setRarityFilter(e.target.value as 'All' | Rarity)}
-                className="rounded-lg border border-obsidian-800 bg-obsidian-900 px-2.5 py-1.5 text-xs text-slate-200 outline-none"
+                className="h-9 rounded-md border border-sign-seam bg-sign-raised px-2.5 text-[13px] text-sign-white outline-none focus:border-sign-white"
               >
                 {RARITIES.map((rar) => (
-                  <option key={rar} value={rar}>
+                  <option key={rar} value={rar} className="bg-sign-black text-sign-white">
                     {rar === 'All' ? 'All Rarities' : rar}
                   </option>
                 ))}
@@ -180,15 +182,15 @@ export function EncyclopediaView({
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
                 placeholder="Search..."
-                className="w-40 rounded-lg border border-obsidian-800 bg-obsidian-900 px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-obsidian-600 sm:w-48"
+                className="h-9 w-40 rounded-md border border-sign-seam bg-sign-raised px-3 text-[13px] text-sign-white placeholder:text-sign-dim outline-none focus:border-sign-white sm:w-52"
               />
             )}
           </div>
         )}
       </div>
 
-      {/* Category Tabs */}
-      <div className="flex flex-wrap gap-1">
+      {/* Category Tabs — Unified Outline Chips */}
+      <div className="flex flex-wrap gap-1.5">
         {SUB_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = subTab === tab.id;
@@ -198,10 +200,10 @@ export function EncyclopediaView({
               type="button"
               onClick={() => onChangeSubTab(tab.id)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                'inline-flex h-9 items-center gap-1.5 rounded-md border-2 px-3 text-[13px] font-semibold transition-colors',
                 active
-                  ? 'border-obsidian-700 bg-obsidian-800 text-white'
-                  : 'border-transparent text-slate-400 hover:bg-obsidian-900 hover:text-slate-200',
+                  ? 'border-sign-white bg-sign-white text-sign-black'
+                  : 'border-sign-seam bg-sign-black text-sign-mute hover:border-sign-white hover:text-sign-white',
               )}
             >
               <Icon className="h-3.5 w-3.5" />

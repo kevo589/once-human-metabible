@@ -182,8 +182,8 @@ export function App() {
       <main
         className={
           activeTab === 'map'
-            ? 'relative min-w-0 flex-1 overflow-hidden p-0'
-            : 'min-w-0 flex-1 p-4 sm:p-6 lg:p-8'
+            ? 'relative min-w-0 flex-1 overflow-hidden p-0 pb-[68px] md:pb-0'
+            : 'min-w-0 flex-1 p-4 pb-[88px] sm:p-6 sm:pb-[88px] md:pb-8 lg:p-8'
         }
       >
         <div
