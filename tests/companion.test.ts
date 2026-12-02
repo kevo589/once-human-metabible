@@ -488,4 +488,15 @@ describe('Gardener part spawns', () => {
     }
     expect(Object.values(data.islesSummary['bio-digger']).reduce((a, s) => a + s.n, 0)).toBeGreaterThan(300);
   });
+
+  it('every Facility Spot map pin resolves to its real in-game facility icon', async () => {
+    const { ALL_MAP_MARKERS } = await import('../src/data/nalcottMap');
+    const { GAME_ICONS } = await import('../src/data/gameIcons');
+    const facilities = ALL_MAP_MARKERS.filter((m) => m.typeKey === 'facility-spot');
+    expect(facilities.length).toBeGreaterThan(3000);
+    for (const f of facilities) {
+      expect(f.iconKey, `Missing iconKey for ${f.name}`).toBeTruthy();
+      expect(GAME_ICONS[f.iconKey!], `Missing GAME_ICONS rect for ${f.iconKey}`).toBeTruthy();
+    }
+  });
 });

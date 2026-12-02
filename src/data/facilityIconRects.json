@@ -1,0 +1,716 @@
+{
+  "Advanced Electric Propeller": [
+    200,
+    1586,
+    64,
+    64
+  ],
+  "Advanced Fuel Propeller": [
+    134,
+    1586,
+    64,
+    64
+  ],
+  "Advanced Gear Workbench": [
+    200,
+    1388,
+    64,
+    64
+  ],
+  "Advanced Stove": [
+    332,
+    1388,
+    64,
+    64
+  ],
+  "Advanced Supplies Workbench": [
+    2,
+    1388,
+    64,
+    64
+  ],
+  "Advanced Tidal Cage": [
+    662,
+    1586,
+    64,
+    64
+  ],
+  "Advanced Trawl": [
+    596,
+    1586,
+    64,
+    64
+  ],
+  "Alarm": [
+    1322,
+    1388,
+    64,
+    64
+  ],
+  "American Cabinet": [
+    1520,
+    1586,
+    64,
+    64
+  ],
+  "American Cabinet #2": [
+    1586,
+    1586,
+    64,
+    64
+  ],
+  "Ammunition Supplies Workbench": [
+    68,
+    1388,
+    64,
+    64
+  ],
+  "Anchor": [
+    1190,
+    1586,
+    64,
+    64
+  ],
+  "Animal Trough": [
+    530,
+    1520,
+    64,
+    64
+  ],
+  "Armor Storage Crate": [
+    860,
+    1454,
+    64,
+    64
+  ],
+  "Bed": [
+    68,
+    1652,
+    64,
+    64
+  ],
+  "Boat Oar": [
+    1124,
+    1586,
+    64,
+    64
+  ],
+  "Booster": [
+    1520,
+    1520,
+    64,
+    64
+  ],
+  "Brewing Barrel": [
+    134,
+    1520,
+    64,
+    64
+  ],
+  "Chair": [
+    2,
+    1652,
+    64,
+    64
+  ],
+  "Compact Water Filter": [
+    266,
+    1520,
+    64,
+    64
+  ],
+  "Compost Bin": [
+    1520,
+    1454,
+    64,
+    64
+  ],
+  "Cooling Fan": [
+    266,
+    1652,
+    64,
+    64
+  ],
+  "Custom Disassembly Bench": [
+    926,
+    1388,
+    64,
+    64
+  ],
+  "Designer's Workstation": [
+    1124,
+    1388,
+    64,
+    64
+  ],
+  "Deviation Energy Generator": [
+    266,
+    1454,
+    64,
+    64
+  ],
+  "Deviation Storage Crate": [
+    1058,
+    1454,
+    64,
+    64
+  ],
+  "Disassembly Bench": [
+    860,
+    1388,
+    64,
+    64
+  ],
+  "Drilling Well": [
+    68,
+    1586,
+    64,
+    64
+  ],
+  "Electric Furnace": [
+    530,
+    1388,
+    64,
+    64
+  ],
+  "Electric Heater": [
+    332,
+    1652,
+    64,
+    64
+  ],
+  "Electric Propeller": [
+    1190,
+    1520,
+    64,
+    64
+  ],
+  "Elite Ram": [
+    398,
+    1586,
+    64,
+    64
+  ],
+  "Extraction Pump": [
+    2,
+    1520,
+    64,
+    64
+  ],
+  "Fish Tank": [
+    398,
+    1652,
+    64,
+    64
+  ],
+  "Fridge": [
+    992,
+    1454,
+    64,
+    64
+  ],
+  "Fuel Propeller": [
+    1388,
+    1520,
+    64,
+    64
+  ],
+  "Furnace": [
+    464,
+    1388,
+    64,
+    64
+  ],
+  "Furnace #2": [
+    1256,
+    1586,
+    64,
+    64
+  ],
+  "Fusion Pod": [
+    398,
+    1520,
+    64,
+    64
+  ],
+  "Grow Light": [
+    1652,
+    1454,
+    64,
+    64
+  ],
+  "Hybrid Electric Furnace": [
+    596,
+    1388,
+    64,
+    64
+  ],
+  "Improved Deviation Energy Generator": [
+    530,
+    1454,
+    64,
+    64
+  ],
+  "Improved Large Biomass Generator": [
+    464,
+    1454,
+    64,
+    64
+  ],
+  "Improved Large Hydropower Generator": [
+    332,
+    1454,
+    64,
+    64
+  ],
+  "Improved Large Solar Generator": [
+    398,
+    1454,
+    64,
+    64
+  ],
+  "Industrial Cabinet": [
+    1652,
+    1586,
+    64,
+    64
+  ],
+  "Industrial Low Cabinet": [
+    1718,
+    1586,
+    64,
+    64
+  ],
+  "Irrigation Facility": [
+    1454,
+    1454,
+    64,
+    64
+  ],
+  "Large Biomass Generator": [
+    1718,
+    1388,
+    64,
+    64
+  ],
+  "Large Garage": [
+    1058,
+    1388,
+    64,
+    64
+  ],
+  "Large Hydropower Generator": [
+    200,
+    1454,
+    64,
+    64
+  ],
+  "Large Refinery Facility": [
+    1190,
+    1388,
+    64,
+    64
+  ],
+  "Large Sail": [
+    1124,
+    1520,
+    64,
+    64
+  ],
+  "Large Solar Generator": [
+    68,
+    1454,
+    64,
+    64
+  ],
+  "Large Storage Crate": [
+    728,
+    1454,
+    64,
+    64
+  ],
+  "Large Synthesis Bench": [
+    794,
+    1388,
+    64,
+    64
+  ],
+  "Large Water Filter": [
+    68,
+    1520,
+    64,
+    64
+  ],
+  "Loamy Soil": [
+    1586,
+    1454,
+    64,
+    64
+  ],
+  "Logging Platform": [
+    860,
+    1520,
+    64,
+    64
+  ],
+  "Low Cupboard": [
+    1388,
+    1586,
+    64,
+    64
+  ],
+  "Lv 1 Crude Harpoon Cannon": [
+    1718,
+    1520,
+    64,
+    64
+  ],
+  "Lv 1 Crude Long Cannon": [
+    530,
+    1586,
+    64,
+    64
+  ],
+  "Lv 2 Ice Cannon": [
+    728,
+    1586,
+    64,
+    64
+  ],
+  "Lv 2 Rapid-fire Cannon": [
+    794,
+    1586,
+    64,
+    64
+  ],
+  "Lv 3 Naval Mine Launcher": [
+    1652,
+    1520,
+    64,
+    64
+  ],
+  "Lv 3 Shotgun Turret": [
+    464,
+    1586,
+    64,
+    64
+  ],
+  "Lv 4 Elite Harpoon Cannon": [
+    332,
+    1586,
+    64,
+    64
+  ],
+  "Lv 4 Repeating Long Cannon": [
+    860,
+    1586,
+    64,
+    64
+  ],
+  "Lv 5 Corrosion Cannon": [
+    926,
+    1586,
+    64,
+    64
+  ],
+  "Lv 5 Elite Long Cannon": [
+    266,
+    1586,
+    64,
+    64
+  ],
+  "Lv 5 Elite Rapid-fire Cannon": [
+    992,
+    1586,
+    64,
+    64
+  ],
+  "Lv 5 Elite Shotgun Turret": [
+    464,
+    1586,
+    64,
+    64
+  ],
+  "Lv. 1 Assault Rifle": [
+    1520,
+    1388,
+    64,
+    64
+  ],
+  "Lv. 1 Flamethrower Trap": [
+    1652,
+    1388,
+    64,
+    64
+  ],
+  "Lv. 1 Shotgun": [
+    1388,
+    1388,
+    64,
+    64
+  ],
+  "Lv. 2 Assault Rifle": [
+    1586,
+    1388,
+    64,
+    64
+  ],
+  "Lv. 2 Shotgun": [
+    1454,
+    1388,
+    64,
+    64
+  ],
+  "Manikin": [
+    662,
+    1520,
+    64,
+    64
+  ],
+  "Meat Drier": [
+    728,
+    1520,
+    64,
+    64
+  ],
+  "Medium Garage": [
+    1058,
+    1388,
+    64,
+    64
+  ],
+  "Mining Platform": [
+    794,
+    1520,
+    64,
+    64
+  ],
+  "Piano": [
+    200,
+    1652,
+    64,
+    64
+  ],
+  "Planter Box": [
+    1388,
+    1454,
+    64,
+    64
+  ],
+  "Primary Gear Workbench": [
+    134,
+    1388,
+    64,
+    64
+  ],
+  "Primary Stove": [
+    266,
+    1388,
+    64,
+    64
+  ],
+  "Primary Supplies Workbench": [
+    1718,
+    1322,
+    64,
+    64
+  ],
+  "Private Storage Crate": [
+    926,
+    1454,
+    64,
+    64
+  ],
+  "Rainwater Collection System": [
+    1718,
+    1454,
+    64,
+    64
+  ],
+  "Ram": [
+    1586,
+    1520,
+    64,
+    64
+  ],
+  "Recycling Electric Furnace": [
+    728,
+    1388,
+    64,
+    64
+  ],
+  "Sandbag": [
+    1256,
+    1388,
+    64,
+    64
+  ],
+  "Securement Pod": [
+    332,
+    1520,
+    64,
+    64
+  ],
+  "Ship's Wheel": [
+    992,
+    1520,
+    64,
+    64
+  ],
+  "Side Thruster": [
+    1454,
+    1520,
+    64,
+    64
+  ],
+  "Small Biomass Generator": [
+    1718,
+    1388,
+    64,
+    64
+  ],
+  "Small Garage": [
+    992,
+    1388,
+    64,
+    64
+  ],
+  "Small Hydropower Generator": [
+    134,
+    1454,
+    64,
+    64
+  ],
+  "Small Planter": [
+    1058,
+    1586,
+    64,
+    64
+  ],
+  "Small Refinery Facility": [
+    1190,
+    1388,
+    64,
+    64
+  ],
+  "Small Sail": [
+    1058,
+    1520,
+    64,
+    64
+  ],
+  "Small Solar Generator": [
+    2,
+    1454,
+    64,
+    64
+  ],
+  "Small Storage Crate": [
+    662,
+    1454,
+    64,
+    64
+  ],
+  "Special Storage Crate": [
+    728,
+    1454,
+    64,
+    64
+  ],
+  "Stardust Filter": [
+    1322,
+    1454,
+    64,
+    64
+  ],
+  "Stardust Fusion Stove": [
+    398,
+    1388,
+    64,
+    64
+  ],
+  "Stardust-Powered Electric Furnace": [
+    662,
+    1388,
+    64,
+    64
+  ],
+  "Storage Terminal": [
+    1190,
+    1454,
+    64,
+    64
+  ],
+  "Table": [
+    1454,
+    1586,
+    64,
+    64
+  ],
+  "Tech Research Workbench": [
+    926,
+    1520,
+    64,
+    64
+  ],
+  "Tidal Cage": [
+    2,
+    1586,
+    64,
+    64
+  ],
+  "Trawl Net": [
+    1256,
+    1520,
+    64,
+    64
+  ],
+  "Vending Machine": [
+    1718,
+    1256,
+    64,
+    64
+  ],
+  "Water Tank": [
+    200,
+    1520,
+    64,
+    64
+  ],
+  "Weapon Rack": [
+    1124,
+    1454,
+    64,
+    64
+  ],
+  "Weapon Storage Crate": [
+    794,
+    1454,
+    64,
+    64
+  ],
+  "Wind Vane": [
+    1322,
+    1520,
+    64,
+    64
+  ],
+  "Wood Ceiling Light": [
+    1322,
+    1586,
+    64,
+    64
+  ],
+  "Wooden Cabinet": [
+    134,
+    1652,
+    64,
+    64
+  ],
+  "Youngling Hut": [
+    596,
+    1520,
+    64,
+    64
+  ]
+}

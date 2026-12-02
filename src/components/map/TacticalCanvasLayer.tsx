@@ -84,9 +84,12 @@ export function TacticalCanvasLayer({
           seenImages.add(m.imageUrl);
           getImageCanvasSprite(m.imageUrl, m.color, () => redrawFnRef.current?.());
         }
-      } else if (!seen.has(m.typeKey)) {
-        seen.add(m.typeKey);
-        getCategoryCanvasSprite(m.typeKey, m.color, () => redrawFnRef.current?.());
+      } else {
+        const spriteKey = m.iconKey ?? m.typeKey;
+        if (!seen.has(spriteKey)) {
+          seen.add(spriteKey);
+          getCategoryCanvasSprite(spriteKey, m.color, () => redrawFnRef.current?.());
+        }
       }
     }
 
@@ -225,7 +228,7 @@ export function TacticalCanvasLayer({
 
         const sprite = m.imageUrl
           ? getImageCanvasSprite(m.imageUrl, m.color, scheduleDraw)
-          : getCategoryCanvasSprite(m.typeKey, m.color, scheduleDraw);
+          : getCategoryCanvasSprite(m.iconKey ?? m.typeKey, m.color, scheduleDraw);
         if (sprite) {
           ctx.drawImage(sprite, pt.x - r, pt.y - r, iconDiameter, iconDiameter);
         } else {

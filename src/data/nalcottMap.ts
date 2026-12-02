@@ -2,7 +2,7 @@ import type { NalcottMapData, ScenarioId } from '../types/game';
 import { DEVIATIONS } from './deviationsAndChef';
 import { MAP_CATEGORIES } from './mapCatalog';
 import rawFacilityData from './facilitySpots.json';
-import { biomechIcon } from './gameIcons';
+import { biomechIcon, resolveFacilityIconKey } from './gameIcons';
 import rawBiomechData from './biomechSpawns.json';
 import rawGatheringData from './gatheringSpots.json';
 import rawGeneratedData from './generatedMapMarkers.json';
@@ -30,6 +30,7 @@ export interface NalcottPoi {
   scenario: Extract<ScenarioId, 'manibus' | 'way_of_winter'>;
   tierNote?: string;
   imageUrl?: string;
+  iconKey?: string;
 }
 
 const DEVIATION_BY_ID = new Map(DEVIATIONS.map((d) => [d.id, d]));
@@ -120,6 +121,7 @@ const DENSE_POIS: NalcottPoi[] = [...generatedList, ...gatheringList, ...facilit
         : catKey.startsWith('bio-')
           ? biomechIcon(catKey)
           : undefined;
+    const iconKey = catKey === 'facility-spot' ? resolveFacilityIconKey(name) : undefined;
     return {
       id,
       typeIndex: 100 + idx,
@@ -134,6 +136,7 @@ const DENSE_POIS: NalcottPoi[] = [...generatedList, ...gatheringList, ...facilit
       region,
       scenario,
       ...(imageUrl ? { imageUrl } : {}),
+      ...(iconKey ? { iconKey } : {}),
       ...(tierNote ? { tierNote } : {}),
     };
   },
