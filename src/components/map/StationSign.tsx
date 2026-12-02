@@ -5,7 +5,7 @@ import type { NalcottPoi } from '../../data/nalcottMap';
 import { buildMapShareUrl } from '../../utils/mapUrlState';
 import { findTransfers, type SearchEntry } from '../../utils/searchIndex';
 import { NAV_LINES, RouteBullet } from '../layout/Sidebar';
-import { GAME_ICONS, GameIcon } from '../../data/gameIcons';
+import { GAME_ICONS, GameIcon, resolveFacilityIconKey } from '../../data/gameIcons';
 import { CategoryGlyph } from './mapIcons';
 
 export { findTransfers };
@@ -58,8 +58,8 @@ export function StationSign({
           <img src={poi.imageUrl} alt="" className="h-12 w-12 shrink-0 rounded-sm bg-black object-cover" />
         ) : (
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-sm bg-black">
-            {GAME_ICONS[poi.typeKey] ? (
-              <GameIcon id={poi.typeKey} size={40} />
+            {GAME_ICONS[poi.iconKey ?? poi.typeKey] ? (
+              <GameIcon id={poi.iconKey ?? poi.typeKey} size={40} />
             ) : (
               <CategoryGlyph typeKey={poi.typeKey} color={poi.color} />
             )}
@@ -115,9 +115,34 @@ export function StationSign({
           </Row>
           {poi.level !== null && <Row label="Level">Lv {poi.level}</Row>}
           {poi.near && <Row label="Near">{poi.near}</Row>}
-          {poi.tierNote && <Row label={poi.typeKey === 'facility-spot' ? 'Can roll' : 'Note'}>{poi.tierNote}</Row>}
+          {poi.tierNote && poi.typeKey !== 'facility-spot' && <Row label="Note">{poi.tierNote}</Row>}
           <Row label="Status">{discovered ? 'Discovered' : 'Not discovered'}</Row>
         </dl>
+
+        {poi.typeKey === 'facility-spot' && poi.tierNote && (
+          <div className="px-4 pb-4 pt-4">
+            <h3 className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-sign-mute">
+              Can roll
+            </h3>
+            <ul className="text-[14px]">
+              {poi.tierNote.split(' · ').map((entry) => {
+                const m = entry.match(/^(.+?)\s+(\d+%)$/);
+                const facName = m ? m[1] : entry;
+                const chance = m ? m[2] : '';
+                const facIcon = resolveFacilityIconKey(facName);
+                return (
+                  <li key={entry} className="flex items-center justify-between gap-3 border-b border-sign-seam py-1.5">
+                    <span className="flex min-w-0 items-center gap-2 text-sign-white">
+                      {facIcon && <GameIcon id={facIcon} size={22} />}
+                      <span className="truncate">{facName}</span>
+                    </span>
+                    {chance && <span className="shrink-0 font-mono text-[13px] text-sign-mute">{chance}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
 
         {drops && drops.length > 0 && (
           <div className="px-4 pb-4 pt-4">
