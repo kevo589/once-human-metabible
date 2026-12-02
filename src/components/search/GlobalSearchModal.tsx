@@ -61,7 +61,7 @@ export function GlobalSearchModal({ isOpen, onClose, onNavigate }: GlobalSearchM
       role="dialog"
       aria-modal="true"
       aria-label="Search MetaBible"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-3 pt-14 backdrop-blur-[2px] sm:p-4 sm:pt-20"
+      className="fixed inset-0 z-[1500] flex items-start justify-center bg-black/50 p-3 pt-14 backdrop-blur-[2px] sm:p-4 sm:pt-20"
       onClick={onClose}
     >
       <div

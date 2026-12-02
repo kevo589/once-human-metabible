@@ -1175,7 +1175,7 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
             className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-medium transition ${
               flags.hideDiscovered
                 ? 'bg-line-map/20 text-line-map'
-                : 'text-sign-mute hover:bg-sign-raised hover:text-white'
+                : 'text-sign-mute hover:bg-sign-raised hover:text-sign-white'
             }`}
             title="Hide discovered markers"
           >
@@ -1204,7 +1204,7 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
             type="text"
             value={draftDrawingTitle}
             onChange={(e) => setDraftDrawingTitle(e.target.value)}
-            className="w-28 rounded border border-sign-seam bg-sign-raised px-2 py-1 text-xs text-white outline-none focus:border-line-map"
+            className="w-28 rounded border border-sign-seam bg-sign-raised px-2 py-1 text-xs text-sign-white outline-none focus:border-line-map"
           />
           <div className="flex gap-1">
             {DRAWING_COLORS.map((c) => (
@@ -1246,7 +1246,7 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
               setActiveDrawingKind(null);
               setDraftDrawingPoints([]);
             }}
-            className="rounded px-1.5 py-1 text-sign-mute hover:text-white"
+            className="rounded px-1.5 py-1 text-sign-mute hover:text-sign-white"
             aria-label="Cancel drawing"
           >
             <X className="h-3.5 w-3.5" />
@@ -1262,7 +1262,7 @@ export function InteractiveMapView({ focusedMarkerId, onTransfer }: InteractiveM
           <button
             type="button"
             onClick={() => setPlaceMarkerMode(false)}
-            className="text-sign-mute hover:text-white"
+            className="text-sign-mute hover:text-sign-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>

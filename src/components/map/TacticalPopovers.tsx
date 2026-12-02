@@ -130,7 +130,7 @@ export function PresetsManagerPopover({
         <button
           type="button"
           onClick={onClose}
-          className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-white"
+          className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-sign-white"
           aria-label="Close presets"
         >
           <X className="h-4 w-4" />
@@ -173,7 +173,7 @@ export function PresetsManagerPopover({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Preset name..."
-              className="flex-1 rounded-md border border-sign-seam bg-sign-raised px-2.5 py-1.5 text-xs text-white placeholder-sign-dim outline-none focus:border-line-map"
+              className="flex-1 rounded-md border border-sign-seam bg-sign-raised px-2.5 py-1.5 text-xs text-sign-white placeholder-sign-dim outline-none focus:border-line-map"
             />
             <button
               type="button"
@@ -207,7 +207,7 @@ export function PresetsManagerPopover({
                       type="text"
                       value={editingName}
                       onChange={(e) => setEditingName(e.target.value)}
-                      className="flex-1 rounded border border-line-map bg-sign-black px-2 py-1 text-xs text-white outline-none"
+                      className="flex-1 rounded border border-line-map bg-sign-black px-2 py-1 text-xs text-sign-white outline-none"
                     />
                     <button
                       type="button"
@@ -242,7 +242,7 @@ export function PresetsManagerPopover({
                         setEditingId(cp.id);
                         setEditingName(cp.name);
                       }}
-                      className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-white"
+                      className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-sign-white"
                       aria-label={`Rename ${cp.name}`}
                     >
                       <Edit3 className="h-3 w-3" />
@@ -332,7 +332,7 @@ export function GlobalSettingsModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-white"
+            className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-sign-white"
             aria-label="Close global settings"
           >
             <X className="h-4 w-4" />
@@ -418,7 +418,7 @@ export function GlobalSettingsModal({
               <button
                 type="button"
                 onClick={handleDownloadBackup}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-sign-seam bg-sign-black px-2.5 py-1.5 font-medium text-sign-white hover:border-line-map/50 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-sign-seam bg-sign-black px-2.5 py-1.5 font-medium text-sign-white hover:border-line-map/50 hover:text-sign-white"
               >
                 <Download className="h-3.5 w-3.5 text-line-map" />
                 Download JSON
@@ -426,7 +426,7 @@ export function GlobalSettingsModal({
               <button
                 type="button"
                 onClick={handleCopyBackup}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-sign-seam bg-sign-black px-2.5 py-1.5 font-medium text-sign-white hover:border-line-map/50 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-sign-seam bg-sign-black px-2.5 py-1.5 font-medium text-sign-white hover:border-line-map/50 hover:text-sign-white"
               >
                 <Copy className="h-3.5 w-3.5 text-line-map" />
                 Copy JSON
@@ -458,7 +458,7 @@ export function GlobalSettingsModal({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 rounded-md border border-sign-seam bg-sign-black px-2.5 py-1.5 text-[11px] text-sign-mute hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-md border border-sign-seam bg-sign-black px-2.5 py-1.5 text-[11px] text-sign-mute hover:text-sign-white"
                 >
                   <Upload className="h-3 w-3" />
                   Load File
@@ -501,7 +501,7 @@ export function GlobalSettingsModal({
                   <button
                     type="button"
                     onClick={() => setConfirmWipe(false)}
-                    className="rounded px-2 py-1 text-[11px] text-sign-mute hover:text-white"
+                    className="rounded px-2 py-1 text-[11px] text-sign-mute hover:text-sign-white"
                   >
                     Cancel
                   </button>
@@ -572,7 +572,7 @@ export function CustomMarkerModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-white"
+            className="rounded p-1 text-sign-mute hover:bg-sign-seam hover:text-sign-white"
             aria-label="Cancel custom marker"
           >
             <X className="h-4 w-4" />
@@ -599,7 +599,7 @@ export function CustomMarkerModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-md border border-sign-seam bg-sign-raised px-2.5 py-1.5 text-white outline-none focus:border-line-map"
+              className="w-full rounded-md border border-sign-seam bg-sign-raised px-2.5 py-1.5 text-sign-white outline-none focus:border-line-map"
               autoFocus
             />
           </div>
@@ -615,7 +615,7 @@ export function CustomMarkerModal({
                   className={`rounded-md border px-2 py-1.5 text-[11px] font-medium transition ${
                     icon === c.id
                       ? 'border-line-map bg-line-map/15 text-line-map'
-                      : 'border-sign-seam bg-sign-raised text-sign-mute hover:text-white'
+                      : 'border-sign-seam bg-sign-raised text-sign-mute hover:text-sign-white'
                   }`}
                 >
                   {c.label}
@@ -649,7 +649,7 @@ export function CustomMarkerModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ore vein notes, timing, loot..."
-              className="w-full rounded-md border border-sign-seam bg-sign-raised px-2.5 py-1.5 text-white placeholder-sign-dim outline-none focus:border-line-map"
+              className="w-full rounded-md border border-sign-seam bg-sign-raised px-2.5 py-1.5 text-sign-white placeholder-sign-dim outline-none focus:border-line-map"
             />
           </div>
 
@@ -657,7 +657,7 @@ export function CustomMarkerModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-sign-seam px-3 py-1.5 text-sign-mute hover:text-white"
+              className="rounded-md border border-sign-seam px-3 py-1.5 text-sign-mute hover:text-sign-white"
             >
               Cancel
             </button>
@@ -740,7 +740,7 @@ export function DevCoordinateLoggerDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-sign-mute hover:text-white"
+            className="rounded p-1 text-sign-mute hover:text-sign-white"
             aria-label="Disable Dev Logger"
           >
             <X className="h-3.5 w-3.5" />
@@ -793,7 +793,7 @@ export function DevCoordinateLoggerDrawer({
                   value={entry.name}
                   onChange={(e) => onUpdateEntry(entry.id, { name: e.target.value })}
                   placeholder="Name..."
-                  className="rounded border border-sign-seam bg-sign-black px-1.5 py-0.5 text-[10px] text-white outline-none"
+                  className="rounded border border-sign-seam bg-sign-black px-1.5 py-0.5 text-[10px] text-sign-white outline-none"
                 />
               </div>
             </div>
